@@ -118,6 +118,7 @@
                     <button onclick="navigate('catalogo')" class="nav-link text-c4 hover:text-c2 font-medium transition-colors">Catálogo</button>
                     <button onclick="navigate('nosotros')" class="nav-link text-c4 hover:text-c2 font-medium transition-colors">Nosotros</button>
                     <button onclick="navigate('contacto')" class="nav-link text-c4 hover:text-c2 font-medium transition-colors">Contacto</button>
+                    <span id="auth-nav" class="flex items-center gap-3 pl-6 border-l border-c8"></span>
                 </nav>
 
                 <!-- Menú Móvil Botón -->
@@ -136,6 +137,7 @@
                 <button onclick="navigate('catalogo'); toggleMobileMenu()" class="block px-3 py-2 text-c4 font-medium w-full text-left">Catálogo</button>
                 <button onclick="navigate('nosotros'); toggleMobileMenu()" class="block px-3 py-2 text-c4 font-medium w-full text-left">Nosotros</button>
                 <button onclick="navigate('contacto'); toggleMobileMenu()" class="block px-3 py-2 text-c4 font-medium w-full text-left">Contacto</button>
+                <div id="auth-nav-mobile" class="px-3 pt-3 pb-1 mt-2 border-t border-c8"></div>
             </div>
         </div>
     </header>
@@ -515,29 +517,36 @@
                     <!-- Formulario -->
                     <div class="bg-c5 p-8 rounded-xl border border-c8 custom-shadow">
                         <h3 class="font-serif text-2xl font-bold text-c9 mb-6">Envíanos un mensaje</h3>
-                        <form class="space-y-4" onsubmit="event.preventDefault();">
+                        <form id="contact-form" class="space-y-4" onsubmit="submitContact(event)" novalidate>
+                            <p id="contact-note" class="text-sm text-c4 bg-white border border-c8 rounded p-3"></p>
                             <div>
-                                <label class="block text-sm font-medium text-c4 mb-1">Nombre completo</label>
-                                <input type="text" class="w-full p-3 rounded border border-c8 bg-white focus:border-c1 focus:ring-1 focus:ring-c1 outline-none">
+                                <label for="contact-name" class="block text-sm font-medium text-c4 mb-1">Nombre completo</label>
+                                <input id="contact-name" type="text" autocomplete="name" class="w-full p-3 rounded border border-c8 bg-white focus:border-c1 focus:ring-1 focus:ring-c1 outline-none">
                             </div>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
-                                    <label class="block text-sm font-medium text-c4 mb-1">Correo electrónico</label>
-                                    <input type="email" class="w-full p-3 rounded border border-c8 bg-white focus:border-c1 focus:ring-1 focus:ring-c1 outline-none">
+                                    <label for="contact-email" class="block text-sm font-medium text-c4 mb-1">Correo electrónico</label>
+                                    <input id="contact-email" type="email" autocomplete="email" class="w-full p-3 rounded border border-c8 bg-white focus:border-c1 focus:ring-1 focus:ring-c1 outline-none read-only:bg-c8 read-only:text-c4">
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-medium text-c4 mb-1">Teléfono</label>
-                                    <input type="tel" class="w-full p-3 rounded border border-c8 bg-white focus:border-c1 focus:ring-1 focus:ring-c1 outline-none">
+                                    <label for="contact-phone" class="block text-sm font-medium text-c4 mb-1">Teléfono (opcional)</label>
+                                    <input id="contact-phone" type="tel" autocomplete="tel" class="w-full p-3 rounded border border-c8 bg-white focus:border-c1 focus:ring-1 focus:ring-c1 outline-none">
                                 </div>
                             </div>
                             <div>
-                                <label class="block text-sm font-medium text-c4 mb-1">Mensaje</label>
+                                <label for="contact-message" class="block text-sm font-medium text-c4 mb-1">Mensaje</label>
                                 <textarea id="contact-message" rows="4" class="w-full p-3 rounded border border-c8 bg-white focus:border-c1 focus:ring-1 focus:ring-c1 outline-none"></textarea>
                             </div>
-                            <button type="button" class="w-full py-3 bg-c9 text-c5 rounded hover:bg-c2 transition-colors font-medium mt-4">
+                            <p id="contact-feedback" role="alert" class="hidden text-sm rounded p-3 border"></p>
+                            <button id="contact-submit" type="submit" class="w-full py-3 bg-c9 text-c5 rounded hover:bg-c2 transition-colors font-medium mt-4 disabled:opacity-50 disabled:cursor-not-allowed">
                                 Enviar mensaje
                             </button>
                         </form>
+
+                        <div id="my-messages" class="hidden mt-10 pt-8 border-t border-c8">
+                            <h4 class="font-serif text-xl font-bold text-c9 mb-4">Tus mensajes</h4>
+                            <div id="my-messages-list" class="space-y-4"></div>
+                        </div>
                     </div>
 
                     <!-- Datos y Mapa -->
@@ -595,47 +604,64 @@
       
         <div id="view-login" class="view-section">
             <div class="min-h-[80vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
-                <div class="max-w-md w-full space-y-8 bg-c5 p-10 rounded-2xl border border-c8 custom-shadow">
+                <div class="max-w-md w-full bg-c5 p-8 sm:p-10 rounded-2xl border border-c8 custom-shadow">
                     <div class="text-center">
                         <h2 class="font-serif text-3xl font-bold text-c9 tracking-tight">Taller Piel & Raíz</h2>
-                        <p class="mt-2 text-sm text-c4 uppercase tracking-wider font-semibold">Área de Administración</p>
+                        <p class="mt-2 text-sm text-c4">Entra a tu cuenta o crea una para escribirnos.</p>
                     </div>
-                    <form class="mt-8 space-y-6" onsubmit="event.preventDefault(); navigate('admin');">
-                        <div class="rounded-md shadow-sm space-y-4">
-                            <div>
-                                <label for="usuario" class="block text-sm font-medium text-c4 mb-1">Usuario</label>
-                                <input id="usuario" name="usuario" type="text" class="appearance-none relative block w-full px-3 py-3 border border-c8 placeholder-c3 text-c9 rounded focus:outline-none focus:ring-c1 focus:border-c1 focus:z-10 sm:text-sm bg-white" placeholder="Usuario administrador">
-                            </div>
-                            <div>
-                                <label for="password" class="block text-sm font-medium text-c4 mb-1">Contraseña</label>
-                                <input id="password" name="password" type="password" class="appearance-none relative block w-full px-3 py-3 border border-c8 placeholder-c3 text-c9 rounded focus:outline-none focus:ring-c1 focus:border-c1 focus:z-10 sm:text-sm bg-white" placeholder="••••••••">
-                            </div>
-                        </div>
 
-                        <div class="flex items-center justify-between">
-                            <div class="flex items-center">
-                                <input id="remember-me" name="remember-me" type="checkbox" class="h-4 w-4 text-c1 focus:ring-c1 border-c8 rounded">
-                                <label for="remember-me" class="ml-2 block text-sm text-c4">
-                                    Recordarme
-                                </label>
-                            </div>
+                    <div class="mt-8 grid grid-cols-2 gap-1 rounded-md border border-c8 bg-white p-1 text-sm font-medium" role="tablist">
+                        <button id="tab-login" type="button" role="tab" onclick="setAuthTab('login')" class="py-2 rounded transition-colors">Iniciar sesión</button>
+                        <button id="tab-register" type="button" role="tab" onclick="setAuthTab('register')" class="py-2 rounded transition-colors">Crear cuenta</button>
+                    </div>
 
-                            <div class="text-sm">
-                                <a href="#" class="font-medium text-c1 hover:text-c2">
-                                    ¿Olvidaste tu contraseña?
-                                </a>
-                            </div>
-                        </div>
-
+                    <!-- Iniciar sesión (usuarios y administrador) -->
+                    <form id="login-form" class="mt-6 space-y-5" onsubmit="handleLogin(event)" novalidate>
                         <div>
-                            <button type="submit" class="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-c9 hover:bg-c2 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-c9 transition-colors">
-                                Iniciar sesión
-                            </button>
+                            <label for="login-id" class="block text-sm font-medium text-c4 mb-1">Correo electrónico o usuario</label>
+                            <input id="login-id" type="text" autocomplete="username" class="appearance-none block w-full px-3 py-3 border border-c8 placeholder-c3 text-c9 rounded focus:outline-none focus:ring-1 focus:ring-c1 focus:border-c1 sm:text-sm bg-white" placeholder="nombre@correo.com">
                         </div>
+                        <div>
+                            <label for="login-password" class="block text-sm font-medium text-c4 mb-1">Contraseña</label>
+                            <input id="login-password" type="password" autocomplete="current-password" class="appearance-none block w-full px-3 py-3 border border-c8 placeholder-c3 text-c9 rounded focus:outline-none focus:ring-1 focus:ring-c1 focus:border-c1 sm:text-sm bg-white" placeholder="••••••••">
+                        </div>
+                        <div class="flex items-center">
+                            <input id="remember-me" type="checkbox" class="h-4 w-4 text-c1 focus:ring-c1 border-c8 rounded">
+                            <label for="remember-me" class="ml-2 block text-sm text-c4">Mantener la sesión iniciada</label>
+                        </div>
+                        <p id="login-error" role="alert" class="hidden text-sm rounded p-3 bg-white border border-c2 text-c2"></p>
+                        <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-c9 hover:bg-c2 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-c9 transition-colors">
+                            Iniciar sesión
+                        </button>
                     </form>
+
+                    <!-- Registro con correo electrónico -->
+                    <form id="register-form" class="hidden mt-6 space-y-5" onsubmit="handleRegister(event)" novalidate>
+                        <div>
+                            <label for="reg-name" class="block text-sm font-medium text-c4 mb-1">Nombre</label>
+                            <input id="reg-name" type="text" autocomplete="name" class="appearance-none block w-full px-3 py-3 border border-c8 text-c9 rounded focus:outline-none focus:ring-1 focus:ring-c1 focus:border-c1 sm:text-sm bg-white">
+                        </div>
+                        <div>
+                            <label for="reg-email" class="block text-sm font-medium text-c4 mb-1">Correo electrónico</label>
+                            <input id="reg-email" type="email" autocomplete="email" class="appearance-none block w-full px-3 py-3 border border-c8 placeholder-c3 text-c9 rounded focus:outline-none focus:ring-1 focus:ring-c1 focus:border-c1 sm:text-sm bg-white" placeholder="nombre@correo.com">
+                        </div>
+                        <div>
+                            <label for="reg-password" class="block text-sm font-medium text-c4 mb-1">Contraseña</label>
+                            <input id="reg-password" type="password" autocomplete="new-password" class="appearance-none block w-full px-3 py-3 border border-c8 placeholder-c3 text-c9 rounded focus:outline-none focus:ring-1 focus:ring-c1 focus:border-c1 sm:text-sm bg-white" placeholder="Mínimo 6 caracteres">
+                        </div>
+                        <div>
+                            <label for="reg-password2" class="block text-sm font-medium text-c4 mb-1">Repite la contraseña</label>
+                            <input id="reg-password2" type="password" autocomplete="new-password" class="appearance-none block w-full px-3 py-3 border border-c8 text-c9 rounded focus:outline-none focus:ring-1 focus:ring-c1 focus:border-c1 sm:text-sm bg-white">
+                        </div>
+                        <p id="register-error" role="alert" class="hidden text-sm rounded p-3 bg-white border border-c2 text-c2"></p>
+                        <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-c9 hover:bg-c2 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-c9 transition-colors">
+                            Crear cuenta
+                        </button>
+                    </form>
+
                     <div class="mt-6 text-center">
                         <button onclick="navigate('inicio')" class="text-sm text-c7 hover:text-c2 flex items-center justify-center gap-2 w-full">
-                            <i class="fa-solid fa-arrow-left"></i> Volver al sitio público
+                            <i class="fa-solid fa-arrow-left"></i> Volver al sitio
                         </button>
                     </div>
                 </div>
@@ -650,29 +676,33 @@
     <div id="view-admin" class="view-section h-screen overflow-hidden bg-c5 hidden">
         <div class="flex h-full">
             <!-- Sidebar -->
-            <aside class="w-64 bg-c9 text-c5 flex-shrink-0 flex flex-col transition-all duration-300">
+            <aside class="w-64 bg-c9 text-c5 flex-shrink-0 hidden md:flex flex-col transition-all duration-300">
                 <div class="h-20 flex items-center px-6 border-b border-c7/30">
                     <h2 class="font-serif text-xl font-bold text-white tracking-wider">Taller Admin</h2>
                 </div>
                 <nav class="flex-1 overflow-y-auto py-4 space-y-1">
-                    <a href="#" class="bg-c2 text-white group flex items-center px-6 py-3 text-sm font-medium">
+                    <button type="button" data-admin-nav="dashboard" onclick="showAdminPanel('dashboard')" class="bg-c2 text-white w-full group flex items-center px-6 py-3 text-sm font-medium transition-colors">
                         <i class="fa-solid fa-chart-line w-6 text-center mr-3"></i> Dashboard
-                    </a>
-                    <a href="#" class="text-c8 hover:bg-c7/50 hover:text-white group flex items-center px-6 py-3 text-sm font-medium transition-colors">
+                    </button>
+                    <button type="button" data-admin-nav="mensajes" onclick="showAdminPanel('mensajes')" class="text-c8 w-full group flex items-center px-6 py-3 text-sm font-medium transition-colors hover:text-white">
+                        <i class="fa-solid fa-envelope w-6 text-center mr-3"></i> Mensajes
+                        <span data-unread-badge class="hidden ml-auto min-w-[1.5rem] text-center px-2 py-0.5 rounded-full bg-c3 text-c9 text-xs font-bold"></span>
+                    </button>
+                    <a href="#" onclick="event.preventDefault()" class="text-c8 hover:bg-c7/50 hover:text-white group flex items-center px-6 py-3 text-sm font-medium transition-colors">
                         <i class="fa-solid fa-box-open w-6 text-center mr-3"></i> Productos
                     </a>
-                    <a href="#" class="text-c8 hover:bg-c7/50 hover:text-white group flex items-center px-6 py-3 text-sm font-medium transition-colors">
+                    <a href="#" onclick="event.preventDefault()" class="text-c8 hover:bg-c7/50 hover:text-white group flex items-center px-6 py-3 text-sm font-medium transition-colors">
                         <i class="fa-solid fa-tags w-6 text-center mr-3"></i> Categorías
                     </a>
-                    <a href="#" class="text-c8 hover:bg-c7/50 hover:text-white group flex items-center px-6 py-3 text-sm font-medium transition-colors">
+                    <a href="#" onclick="event.preventDefault()" class="text-c8 hover:bg-c7/50 hover:text-white group flex items-center px-6 py-3 text-sm font-medium transition-colors">
                         <i class="fa-solid fa-photo-film w-6 text-center mr-3"></i> Multimedia
                     </a>
-                    <a href="#" class="text-c8 hover:bg-c7/50 hover:text-white group flex items-center px-6 py-3 text-sm font-medium transition-colors">
+                    <a href="#" onclick="event.preventDefault()" class="text-c8 hover:bg-c7/50 hover:text-white group flex items-center px-6 py-3 text-sm font-medium transition-colors">
                         <i class="fa-solid fa-gear w-6 text-center mr-3"></i> Configuración
                     </a>
                 </nav>
                 <div class="p-4 border-t border-c7/30">
-                    <button onclick="navigate('inicio')" class="w-full flex items-center px-2 py-2 text-sm font-medium text-c8 hover:text-white hover:bg-c7/50 rounded transition-colors">
+                    <button onclick="logout()" class="w-full flex items-center px-2 py-2 text-sm font-medium text-c8 hover:text-white hover:bg-c7/50 rounded transition-colors">
                         <i class="fa-solid fa-right-from-bracket w-6 text-center mr-2"></i> Cerrar sesión
                     </button>
                 </div>
@@ -682,7 +712,7 @@
             <main class="flex-1 flex flex-col overflow-hidden">
                 <!-- Topbar Admin -->
                 <header class="h-20 bg-white border-b border-c8 flex items-center justify-between px-8">
-                    <h2 class="text-xl font-bold text-c9">Inicio / Dashboard</h2>
+                    <h2 id="admin-title" class="text-xl font-bold text-c9">Inicio / Dashboard</h2>
                     <div class="flex items-center gap-4">
                         <span class="text-sm text-c4 font-medium">Bienvenido, Admin</span>
                         <div class="w-10 h-10 rounded-full bg-c1 text-white flex items-center justify-center font-bold">
@@ -691,8 +721,17 @@
                     </div>
                 </header>
 
+                <!-- Navegación del panel en pantallas pequeñas -->
+                <nav class="md:hidden flex bg-white border-b border-c8 text-sm">
+                    <button type="button" data-admin-tab="dashboard" onclick="showAdminPanel('dashboard')" class="flex-1 py-3 border-b-2 border-c2 text-c2 font-bold">Dashboard</button>
+                    <button type="button" data-admin-tab="mensajes" onclick="showAdminPanel('mensajes')" class="flex-1 py-3 border-b-2 border-transparent text-c4 font-medium">
+                        Mensajes <span data-unread-badge class="hidden ml-1 px-2 py-0.5 rounded-full bg-c3 text-c9 text-xs font-bold"></span>
+                    </button>
+                    <button type="button" onclick="logout()" class="flex-1 py-3 border-b-2 border-transparent text-c4 font-medium">Salir</button>
+                </nav>
+
                 <!-- Dashboard Content -->
-                <div class="flex-1 overflow-y-auto p-8 bg-c8/10">
+                <div id="admin-panel-dashboard" class="flex-1 overflow-y-auto p-4 sm:p-8 bg-c8/10">
                     
                     <!-- Stats Cards -->
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
@@ -743,7 +782,7 @@
                     </div>
 
                     <!-- Products Table -->
-                    <div class="bg-white border border-c8 rounded-lg overflow-hidden shadow-sm">
+                    <div class="bg-white border border-c8 rounded-lg overflow-x-auto shadow-sm">
                         <table class="min-w-full divide-y divide-c8">
                             <thead class="bg-c8/30">
                                 <tr>
@@ -757,6 +796,23 @@
                             </thead>
                             <tbody id="admin-products-tbody" class="bg-white divide-y divide-c8"></tbody>
                         </table>
+                    </div>
+                </div>
+
+                <!-- Mensajes de los usuarios -->
+                <div id="admin-panel-mensajes" class="hidden flex-1 overflow-y-auto p-4 sm:p-8 bg-c5">
+                    <div class="max-w-4xl mx-auto">
+                        <div class="flex flex-wrap items-end justify-between gap-3 mb-6">
+                            <div>
+                                <h3 class="text-lg font-bold text-c9">Mensajes recibidos</h3>
+                                <p id="admin-msg-summary" class="text-sm text-c4"></p>
+                            </div>
+                            <div class="inline-flex rounded border border-c8 bg-white overflow-hidden text-sm" role="group" aria-label="Filtrar mensajes">
+                                <button type="button" data-msg-filter="todos" onclick="setMsgFilter('todos')" class="px-4 py-2 transition-colors">Todos</button>
+                                <button type="button" data-msg-filter="pendientes" onclick="setMsgFilter('pendientes')" class="px-4 py-2 transition-colors">Sin responder</button>
+                            </div>
+                        </div>
+                        <div id="admin-messages-list" class="space-y-4"></div>
                     </div>
                 </div>
             </main>
@@ -1387,17 +1443,506 @@
             window.location.hash = viewId;
         }
 
+        // ==============================================
+        // CUENTAS, MENSAJES Y PANEL DE ADMINISTRADOR
+        // Los datos se guardan en el navegador (localStorage).
+        // ==============================================
+        const ADMIN_USER = 'admin';
+        const ADMIN_PASS = 'admin1234';
+        const KEY_USERS = 'pr_users';
+        const KEY_MSGS = 'pr_messages';
+        const KEY_SESSION = 'pr_session';
+        const KEY_RETURN = 'pr_return';
+
+        let nextAuthTab = 'login';
+        let loginNotice = '';
+        let adminPanel = 'dashboard';
+        let msgFilter = 'todos';
+
+        function esc(value) {
+            return String(value == null ? '' : value).replace(/[&<>"']/g, c => (
+                { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+            ));
+        }
+
+        function uid() {
+            return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+        }
+
+        function readJSON(storeName, key, fallback) {
+            try {
+                const raw = window[storeName].getItem(key);
+                return raw ? JSON.parse(raw) : fallback;
+            } catch (e) {
+                return fallback;
+            }
+        }
+
+        function writeJSON(storeName, key, value) {
+            try {
+                window[storeName].setItem(key, JSON.stringify(value));
+                return true;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        const getUsers = () => readJSON('localStorage', KEY_USERS, []);
+        const saveUsers = list => writeJSON('localStorage', KEY_USERS, list);
+        const getMessages = () => readJSON('localStorage', KEY_MSGS, []);
+        const saveMessages = list => writeJSON('localStorage', KEY_MSGS, list);
+
+        function getSession() {
+            return readJSON('sessionStorage', KEY_SESSION, null) || readJSON('localStorage', KEY_SESSION, null);
+        }
+
+        function clearSession() {
+            try { sessionStorage.removeItem(KEY_SESSION); } catch (e) {}
+            try { localStorage.removeItem(KEY_SESSION); } catch (e) {}
+        }
+
+        function setSession(session, remember) {
+            clearSession();
+            writeJSON(remember ? 'localStorage' : 'sessionStorage', KEY_SESSION, session);
+        }
+
+        function isAdmin() {
+            const s = getSession();
+            return !!s && s.role === 'admin';
+        }
+
+        async function hashPassword(email, password) {
+            const data = new TextEncoder().encode('piel-raiz:' + email + ':' + password);
+            if (window.crypto && window.crypto.subtle) {
+                const buf = await window.crypto.subtle.digest('SHA-256', data);
+                return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+            }
+            let h = 0;
+            data.forEach(b => { h = (h * 31 + b) | 0; });
+            return 'f' + h;
+        }
+
+        function fmtDateTime(iso) {
+            const d = new Date(iso);
+            if (isNaN(d)) return '';
+            return d.toLocaleString('es-MX', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+        }
+
+        function showFormMessage(id, text) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.textContent = text || '';
+            el.classList.toggle('hidden', !text);
+        }
+
+        // ---------- Encabezado ----------
+        function renderAuthNav() {
+            const s = getSession();
+            const btn = 'px-4 py-2 bg-c9 text-c5 rounded hover:bg-c2 transition-colors text-sm font-medium';
+            let desktop, mobile;
+            if (!s) {
+                desktop = `<button onclick="goAuth('login')" class="${btn}">Ingresar</button>`;
+                mobile = `<button onclick="goAuth('login'); toggleMobileMenu()" class="${btn} w-full">Ingresar</button>`;
+            } else if (s.role === 'admin') {
+                desktop = `<button onclick="navigate('admin')" class="${btn}">Panel admin</button>
+                           <button onclick="logout()" class="text-sm text-c7 hover:text-c2 underline">Salir</button>`;
+                mobile = `<button onclick="navigate('admin'); toggleMobileMenu()" class="${btn} w-full mb-2">Panel admin</button>
+                          <button onclick="logout(); toggleMobileMenu()" class="text-sm text-c7 underline w-full text-left px-1 py-2">Salir</button>`;
+            } else {
+                const first = esc((s.name || '').split(' ')[0]);
+                desktop = `<span class="text-sm text-c4">Hola, ${first}</span>
+                           <button onclick="logout()" class="text-sm text-c7 hover:text-c2 underline">Salir</button>`;
+                mobile = `<p class="text-sm text-c4 px-1 pb-1">Hola, ${first}</p>
+                          <button onclick="logout(); toggleMobileMenu()" class="text-sm text-c7 underline w-full text-left px-1 py-2">Salir</button>`;
+            }
+            const d = document.getElementById('auth-nav');
+            const m = document.getElementById('auth-nav-mobile');
+            if (d) d.innerHTML = desktop;
+            if (m) m.innerHTML = mobile;
+        }
+
+        // ---------- Login y registro ----------
+        function goAuth(tab, returnTo) {
+            nextAuthTab = tab || 'login';
+            try {
+                if (returnTo) sessionStorage.setItem(KEY_RETURN, returnTo);
+                else sessionStorage.removeItem(KEY_RETURN);
+            } catch (e) {}
+            if (window.location.hash === '#login') handleRouting();
+            else navigate('login');
+        }
+
+        function setAuthTab(tab) {
+            const isLogin = tab !== 'register';
+            document.getElementById('login-form').classList.toggle('hidden', !isLogin);
+            document.getElementById('register-form').classList.toggle('hidden', isLogin);
+            [['tab-login', isLogin], ['tab-register', !isLogin]].forEach(([id, on]) => {
+                const el = document.getElementById(id);
+                el.classList.toggle('bg-c9', on);
+                el.classList.toggle('text-c5', on);
+                el.classList.toggle('text-c4', !on);
+                el.setAttribute('aria-selected', on ? 'true' : 'false');
+            });
+            showFormMessage('login-error', '');
+            showFormMessage('register-error', '');
+        }
+
+        function afterLogin() {
+            const s = getSession();
+            let back = '';
+            try { back = sessionStorage.getItem(KEY_RETURN) || ''; sessionStorage.removeItem(KEY_RETURN); } catch (e) {}
+            document.getElementById('login-form').reset();
+            document.getElementById('register-form').reset();
+            renderAuthNav();
+            navigate(s.role === 'admin' ? 'admin' : (back || 'inicio'));
+        }
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            const id = document.getElementById('login-id').value.trim().toLowerCase();
+            const pass = document.getElementById('login-password').value;
+            const remember = document.getElementById('remember-me').checked;
+            showFormMessage('login-error', '');
+
+            if (!id || !pass) {
+                showFormMessage('login-error', 'Escribe tu correo o usuario y tu contraseña.');
+                return;
+            }
+            if (id === ADMIN_USER) {
+                if (pass !== ADMIN_PASS) {
+                    showFormMessage('login-error', 'Usuario o contraseña incorrectos.');
+                    return;
+                }
+                setSession({ role: 'admin', name: 'Admin', email: '' }, remember);
+                afterLogin();
+                return;
+            }
+            const user = getUsers().find(u => u.email === id);
+            const hash = await hashPassword(id, pass);
+            if (!user || user.hash !== hash) {
+                showFormMessage('login-error', 'Correo o contraseña incorrectos.');
+                return;
+            }
+            setSession({ role: 'user', id: user.id, name: user.name, email: user.email }, remember);
+            afterLogin();
+        }
+
+        async function handleRegister(e) {
+            e.preventDefault();
+            const name = document.getElementById('reg-name').value.trim();
+            const email = document.getElementById('reg-email').value.trim().toLowerCase();
+            const p1 = document.getElementById('reg-password').value;
+            const p2 = document.getElementById('reg-password2').value;
+            showFormMessage('register-error', '');
+
+            if (name.length < 2) return showFormMessage('register-error', 'Escribe tu nombre.');
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showFormMessage('register-error', 'Ese correo no parece válido. Revisa que tenga la forma nombre@correo.com.');
+            if (p1.length < 6) return showFormMessage('register-error', 'La contraseña necesita al menos 6 caracteres.');
+            if (p1 !== p2) return showFormMessage('register-error', 'Las dos contraseñas no coinciden.');
+
+            const users = getUsers();
+            if (users.some(u => u.email === email)) {
+                return showFormMessage('register-error', 'Ese correo ya tiene una cuenta. Prueba iniciar sesión.');
+            }
+            const user = { id: uid(), name, email, hash: await hashPassword(email, p1), createdAt: new Date().toISOString() };
+            users.push(user);
+            if (!saveUsers(users)) {
+                return showFormMessage('register-error', 'No pudimos guardar la cuenta. Revisa que tu navegador permita guardar datos del sitio.');
+            }
+            setSession({ role: 'user', id: user.id, name: user.name, email: user.email }, true);
+            afterLogin();
+        }
+
+        function logout() {
+            clearSession();
+            renderAuthNav();
+            refreshContactUI();
+            navigate('inicio');
+        }
+
+        // ---------- Contacto (usuarios) ----------
+        function setContactFeedback(html, ok) {
+            const el = document.getElementById('contact-feedback');
+            if (!el) return;
+            el.innerHTML = html || '';
+            el.classList.toggle('hidden', !html);
+            el.classList.remove('bg-white', 'border-c2', 'text-c2', 'bg-c8', 'border-c3', 'text-c9');
+            if (ok) el.classList.add('bg-c8', 'border-c3', 'text-c9');
+            else el.classList.add('bg-white', 'border-c2', 'text-c2');
+        }
+
+        function refreshContactUI() {
+            const s = getSession();
+            const nameEl = document.getElementById('contact-name');
+            const emailEl = document.getElementById('contact-email');
+            const submit = document.getElementById('contact-submit');
+            const note = document.getElementById('contact-note');
+            if (!nameEl || !emailEl) return;
+
+            submit.disabled = false;
+            if (s && s.role === 'user') {
+                if (!nameEl.value.trim()) nameEl.value = s.name;
+                emailEl.value = s.email;
+                emailEl.readOnly = true;
+                note.innerHTML = `Vas a escribir con tu cuenta (${esc(s.email)}). Las respuestas del taller aparecen abajo, en "Tus mensajes".`;
+            } else if (s && s.role === 'admin') {
+                emailEl.readOnly = false;
+                submit.disabled = true;
+                note.innerHTML = 'Entraste como administrador. Los mensajes se leen y se responden desde el <button type="button" onclick="navigate(\'admin\')" class="underline text-c1 hover:text-c2">panel de admin</button>.';
+            } else {
+                if (emailEl.readOnly) { emailEl.value = ''; nameEl.value = ''; }
+                emailEl.readOnly = false;
+                note.innerHTML = 'Para enviar un mensaje necesitas una cuenta. Puedes escribirlo ahora y <button type="button" onclick="goAuth(\'login\', \'contacto\')" class="underline text-c1 hover:text-c2">iniciar sesión</button> o <button type="button" onclick="goAuth(\'register\', \'contacto\')" class="underline text-c1 hover:text-c2">crear tu cuenta</button> después.';
+            }
+            renderMyMessages();
+        }
+
+        function submitContact(e) {
+            e.preventDefault();
+            const s = getSession();
+            const name = document.getElementById('contact-name').value.trim();
+            const email = document.getElementById('contact-email').value.trim().toLowerCase();
+            const phone = document.getElementById('contact-phone').value.trim();
+            const text = document.getElementById('contact-message').value.trim();
+            setContactFeedback('');
+
+            if (!s || s.role !== 'user') {
+                setContactFeedback('Para enviar el mensaje inicia sesión o crea una cuenta. Lo que escribiste se queda aquí. <button type="button" onclick="goAuth(\'login\', \'contacto\')" class="underline font-medium">Iniciar sesión</button> o <button type="button" onclick="goAuth(\'register\', \'contacto\')" class="underline font-medium">Crear cuenta</button>', false);
+                return;
+            }
+            if (!name) return setContactFeedback('Escribe tu nombre.', false);
+            if (text.length < 5) return setContactFeedback('Escribe tu mensaje antes de enviarlo.', false);
+
+            const list = getMessages();
+            list.push({
+                id: uid(),
+                userId: s.id,
+                name,
+                email: s.email || email,
+                phone,
+                text,
+                createdAt: new Date().toISOString(),
+                replies: []
+            });
+            if (!saveMessages(list)) {
+                return setContactFeedback('No pudimos guardar el mensaje. Revisa que tu navegador permita guardar datos del sitio.', false);
+            }
+            document.getElementById('contact-message').value = '';
+            document.getElementById('contact-phone').value = '';
+            setContactFeedback('Mensaje enviado. Cuando el taller responda, vas a ver la respuesta aquí abajo.', true);
+            renderMyMessages();
+        }
+
+        function renderMyMessages() {
+            const box = document.getElementById('my-messages');
+            const list = document.getElementById('my-messages-list');
+            if (!box || !list) return;
+            const s = getSession();
+            if (!s || s.role !== 'user') { box.classList.add('hidden'); return; }
+            const mine = getMessages()
+                .filter(m => m.userId === s.id)
+                .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+            if (!mine.length) { box.classList.add('hidden'); return; }
+            box.classList.remove('hidden');
+            list.innerHTML = mine.map(m => `
+                <article class="bg-white border border-c8 rounded-lg p-4">
+                    <p class="text-xs text-c7 mb-2">Enviado el ${esc(fmtDateTime(m.createdAt))}</p>
+                    <p class="text-sm text-c4 whitespace-pre-wrap break-words">${esc(m.text)}</p>
+                    ${(m.replies || []).map(r => `
+                        <div class="mt-3 border-l-4 border-c1 pl-3 py-1 bg-c5 rounded-r">
+                            <p class="text-xs text-c7 mb-1">Respuesta del taller, ${esc(fmtDateTime(r.at))}</p>
+                            <p class="text-sm text-c9 whitespace-pre-wrap break-words">${esc(r.text)}</p>
+                        </div>`).join('')}
+                    ${(m.replies || []).length ? '' : '<p class="mt-3 text-xs text-c7 italic">Todavía sin respuesta.</p>'}
+                </article>`).join('');
+        }
+
+        // ---------- Panel de administrador ----------
+        function showAdminPanel(panel) {
+            adminPanel = panel;
+            document.getElementById('admin-panel-dashboard').classList.toggle('hidden', panel !== 'dashboard');
+            document.getElementById('admin-panel-mensajes').classList.toggle('hidden', panel !== 'mensajes');
+            document.getElementById('admin-title').textContent = panel === 'mensajes' ? 'Mensajes' : 'Inicio / Dashboard';
+
+            document.querySelectorAll('[data-admin-nav]').forEach(el => {
+                const on = el.dataset.adminNav === panel;
+                el.classList.toggle('bg-c2', on);
+                el.classList.toggle('text-white', on);
+                el.classList.toggle('text-c8', !on);
+            });
+            document.querySelectorAll('[data-admin-tab]').forEach(el => {
+                const on = el.dataset.adminTab === panel;
+                el.classList.toggle('border-c2', on);
+                el.classList.toggle('text-c2', on);
+                el.classList.toggle('font-bold', on);
+                el.classList.toggle('border-transparent', !on);
+                el.classList.toggle('text-c4', !on);
+                el.classList.toggle('font-medium', !on);
+            });
+            if (panel === 'mensajes') renderAdminMessages();
+        }
+
+        function setMsgFilter(filter) {
+            msgFilter = filter;
+            renderAdminMessages();
+        }
+
+        function updateAdminBadge(pendingCount) {
+            document.querySelectorAll('[data-unread-badge]').forEach(el => {
+                el.textContent = pendingCount;
+                el.classList.toggle('hidden', !pendingCount);
+            });
+        }
+
+        function renderAdminMessages() {
+            const list = document.getElementById('admin-messages-list');
+            if (!list) return;
+
+            // Conserva lo que el admin ya escribió en las respuestas
+            const drafts = {};
+            list.querySelectorAll('textarea[data-reply]').forEach(t => { drafts[t.dataset.reply] = t.value; });
+
+            const all = getMessages().sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+            const pending = all.filter(m => !m.replies || !m.replies.length);
+            const shown = msgFilter === 'pendientes' ? pending : all;
+
+            document.getElementById('admin-msg-summary').textContent =
+                all.length ? `${all.length} en total, ${pending.length} sin responder` : 'Todavía no hay mensajes';
+            document.querySelectorAll('[data-msg-filter]').forEach(b => {
+                const on = b.dataset.msgFilter === msgFilter;
+                b.classList.toggle('bg-c9', on);
+                b.classList.toggle('text-c5', on);
+                b.classList.toggle('text-c4', !on);
+            });
+            updateAdminBadge(pending.length);
+
+            if (!shown.length) {
+                list.innerHTML = `<div class="bg-white border border-c8 rounded-lg p-8 text-center text-c4">
+                    ${all.length ? 'No quedan mensajes sin responder.' : 'Cuando alguien escriba desde la página de Contacto, su mensaje va a aparecer aquí.'}
+                </div>`;
+                return;
+            }
+
+            list.innerHTML = shown.map(m => {
+                const replied = m.replies && m.replies.length;
+                const badge = replied
+                    ? '<span class="inline-block px-2 py-0.5 rounded-full text-xs font-semibold bg-c8 text-c9">Respondido</span>'
+                    : '<span class="inline-block px-2 py-0.5 rounded-full text-xs font-semibold bg-c2 text-white">Sin responder</span>';
+                const id = esc(m.id);
+                return `
+                <article class="bg-white border border-c8 rounded-lg p-5 shadow-sm">
+                    <div class="flex flex-wrap justify-between gap-3">
+                        <div class="min-w-0">
+                            <p class="font-bold text-c9">${esc(m.name)}</p>
+                            <a href="mailto:${esc(m.email)}" class="text-sm text-c1 hover:text-c2 break-all">${esc(m.email)}</a>
+                            ${m.phone ? `<p class="text-sm text-c4">Tel. ${esc(m.phone)}</p>` : ''}
+                        </div>
+                        <div class="text-sm text-c4 sm:text-right">
+                            <time datetime="${esc(m.createdAt)}">${esc(fmtDateTime(m.createdAt))}</time>
+                            <div class="mt-1">${badge}</div>
+                        </div>
+                    </div>
+                    <p class="mt-4 text-c4 whitespace-pre-wrap break-words">${esc(m.text)}</p>
+                    ${(m.replies || []).map(r => `
+                        <div class="mt-4 border-l-4 border-c1 pl-4 py-2 bg-c5 rounded-r">
+                            <p class="text-xs text-c7 mb-1">Tu respuesta, ${esc(fmtDateTime(r.at))}</p>
+                            <p class="text-sm text-c9 whitespace-pre-wrap break-words">${esc(r.text)}</p>
+                        </div>`).join('')}
+                    <div class="mt-4">
+                        <label for="reply-${id}" class="block text-sm font-medium text-c4 mb-1">${replied ? 'Agregar otra respuesta' : 'Responder'}</label>
+                        <textarea id="reply-${id}" data-reply="${id}" rows="3" class="w-full p-3 rounded border border-c8 bg-white focus:border-c1 focus:ring-1 focus:ring-c1 outline-none text-sm"></textarea>
+                        <div class="mt-3 flex flex-wrap gap-3 items-center">
+                            <button type="button" onclick="sendReply('${id}')" class="px-4 py-2 bg-c1 text-white rounded hover:bg-c2 transition-colors text-sm font-medium">Enviar respuesta</button>
+                            <button type="button" onclick="openMailReply('${id}')" class="px-4 py-2 border border-c8 text-c9 rounded hover:bg-c5 transition-colors text-sm font-medium">Responder por correo</button>
+                            <button type="button" onclick="deleteMessage('${id}')" class="ml-auto text-sm text-c2 hover:underline">Eliminar</button>
+                        </div>
+                    </div>
+                </article>`;
+            }).join('');
+
+            list.querySelectorAll('textarea[data-reply]').forEach(t => {
+                if (drafts[t.dataset.reply]) t.value = drafts[t.dataset.reply];
+            });
+        }
+
+        function sendReply(id) {
+            if (!isAdmin()) return;
+            const box = document.getElementById('reply-' + id);
+            const text = box ? box.value.trim() : '';
+            if (!text) { if (box) box.focus(); return; }
+            const list = getMessages();
+            const msg = list.find(m => m.id === id);
+            if (!msg) return;
+            msg.replies = msg.replies || [];
+            msg.replies.push({ text, at: new Date().toISOString() });
+            if (!saveMessages(list)) {
+                alert('No se pudo guardar la respuesta. Revisa que el navegador permita guardar datos del sitio.');
+                return;
+            }
+            box.value = '';
+            renderAdminMessages();
+        }
+
+        function openMailReply(id) {
+            const msg = getMessages().find(m => m.id === id);
+            if (!msg) return;
+            const box = document.getElementById('reply-' + id);
+            const body = box ? box.value.trim() : '';
+            window.location.href = 'mailto:' + encodeURIComponent(msg.email)
+                + '?subject=' + encodeURIComponent('Re: tu mensaje en Taller Piel & Raíz')
+                + '&body=' + encodeURIComponent(body);
+        }
+
+        function deleteMessage(id) {
+            if (!isAdmin()) return;
+            if (!confirm('¿Eliminar este mensaje? No se puede deshacer.')) return;
+            saveMessages(getMessages().filter(m => m.id !== id));
+            renderAdminMessages();
+        }
+
+        function renderAdmin() {
+            if (!isAdmin()) return;
+            renderAdminMessages();
+            showAdminPanel(adminPanel);
+        }
+
+        // Si el mismo navegador tiene otra pestaña abierta, mantiene todo al día
+        window.addEventListener('storage', e => {
+            if (e.key !== KEY_MSGS) return;
+            if (isAdmin() && window.location.hash === '#admin') renderAdminMessages();
+            if (window.location.hash === '#contacto') renderMyMessages();
+        });
+
         // Leer la URL para saber qué mostrar (Simulación de acceso directo /login)
         function handleRouting() {
             let hash = window.location.hash.substring(1);
             const validViews = ['inicio', 'catalogo', 'producto', 'nosotros', 'contacto', 'login', 'admin'];
-            
+
             if (!hash || !validViews.includes(hash)) {
                 hash = 'inicio';
                 history.replaceState(null, null, window.location.pathname);
             }
-            
+
+            const session = getSession();
+            if (hash === 'admin' && !(session && session.role === 'admin')) {
+                // El panel solo se abre con la cuenta de administrador
+                hash = 'login';
+                loginNotice = 'El panel es solo para el administrador. Entra con esa cuenta para continuar.';
+                history.replaceState(null, null, '#login');
+            } else if (hash === 'login' && session) {
+                hash = session.role === 'admin' ? 'admin' : 'inicio';
+                history.replaceState(null, null, '#' + hash);
+            }
+
             showView(hash);
+
+            if (hash === 'contacto') refreshContactUI();
+            if (hash === 'login') {
+                setAuthTab(nextAuthTab);
+                nextAuthTab = 'login';
+                if (loginNotice) { showFormMessage('login-error', loginNotice); loginNotice = ''; }
+            }
+            if (hash === 'admin') renderAdmin();
         }
 
         // Función para el menú móvil
@@ -1420,6 +1965,7 @@
             renderFeatured();
             renderCatalog(PRODUCTS);
             renderAdminTable();
+            renderAuthNav();
             // Cargar datos iniciales del primer producto por si entran directo a #producto
             const p = PRODUCTS[0];
             document.getElementById('detail-description').textContent = p.description;
