@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taller Piel & Raíz | Raíces que toman forma, piezas que cuentan historias</title>
+    
+    <!-- Google Fonts: Playfair Display para elegancia/artesanía, Inter para legibilidad -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome para íconos UI discretos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        c1: 'var(--c-84592B)',
+                        c2: 'var(--c-743014)',
+                        c3: 'var(--c-9D9167)',
+                        c4: 'var(--c-442D1C)',
+                        c5: 'var(--c-F3E9D7)',
+                        c6: 'var(--c-B08968)',
+                        c7: 'var(--c-7A553A)',
+                        c8: 'var(--c-D6BFA6)',
+                        c9: 'var(--c-3B2A22)',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --c-84592B: #84592B; /* Principal / Botones */
+            --c-743014: #743014; /* Secundario / Acentos fuertes */
+            --c-9D9167: #9D9167; /* Acento suave */
+            --c-442D1C: #442D1C; /* Textos oscuros */
+            --c-F3E9D7: #F3E9D7; /* Fondo claro principal */
+            --c-B08968: #B08968; /* Detalles / Identidad */
+            --c-7A553A: #7A553A; /* Detalles / Identidad */
+            --c-D6BFA6: #D6BFA6; /* Fondos claros secundarios / Bordes */
+            --c-3B2A22: #3B2A22; /* Textos muy oscuros / Títulos */
+        }
+
+        body {
+            background-color: var(--c-F3E9D7);
+            color: var(--c-442D1C);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Utilidad para transiciones de vistas */
+        .view-section {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        .view-section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .placeholder-box {
+            background: linear-gradient(135deg, var(--c-D6BFA6) 0%, rgba(214,191,166,0.5) 100%);
+            border: 2px dashed var(--c-B08968);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--c-7A553A);
+            text-align: center;
+            padding: 2rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        .placeholder-box.map-box {
+            background: repeating-linear-gradient(45deg, var(--c-D6BFA6), var(--c-D6BFA6) 10px, rgba(214,191,166,0.5) 10px, rgba(214,191,166,0.5) 20px);
+        }
+        .placeholder-box:hover {
+            border-color: var(--c-743014);
+            color: var(--c-743014);
+        }
+        
+        .custom-shadow {
+            box-shadow: 0 4px 20px -5px rgba(68, 45, 28, 0.15);
+        }
+    </style>
+</head>
+<body class="antialiased font-sans selection:bg-c1 selection:text-white">
+
+    <header id="main-header" class="sticky top-0 z-50 bg-c5/95 backdrop-blur border-b border-c8 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logotipo Textual -->
+                <div class="flex-shrink-0 cursor-pointer" onclick="navigate('inicio')">
+                    <h1 class="font-serif text-2xl md:text-3xl font-bold text-c9 tracking-tight hover:text-c2 transition-colors">
+                        Taller Piel & Raíz
+                    </h1>
+                </div>
+                
+                <!-- Navegación Desktop -->
+                <nav class="hidden md:flex space-x-8 items-center">
+                    <button onclick="navigate('inicio')" class="nav-link text-c4 hover:text-c2 font-medium transition-colors">Inicio</button>
+                    <button onclick="navigate('catalogo')" class="nav-link text-c4 hover:text-c2 font-medium transition-colors">Catálogo</button>
+                    <button onclick="navigate('nosotros')" class="nav-link text-c4 hover:text-c2 font-medium transition-colors">Nosotros</button>
+                    <button onclick="navigate('contacto')" class="nav-link text-c4 hover:text-c2 font-medium transition-colors">Contacto</button>
+                </nav>
+
+                <!-- Menú Móvil Botón -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-c9 hover:text-c2 focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Menú Móvil Desplegable -->
+        <div id="mobile-menu" class="hidden md:hidden bg-c5 border-t border-c8">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <button onclick="navigate('inicio'); toggleMobileMenu()" class="block px-3 py-2 text-c4 font-medium w-full text-left">Inicio</button>
+                <button onclick="navigate('catalogo'); toggleMobileMenu()" class="block px-3 py-2 text-c4 font-medium w-full text-left">Catálogo</button>
+                <button onclick="navigate('nosotros'); toggleMobileMenu()" class="block px-3 py-2 text-c4 font-medium w-full text-left">Nosotros</button>
+                <button onclick="navigate('contacto'); toggleMobileMenu()" class="block px-3 py-2 text-c4 font-medium w-full text-left">Contacto</button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content" class="flex-grow">
+        
+        
+        <!-- 1. VISTA: INICIO                               -->
+     
+        <div id="view-inicio" class="view-section active">
+            
+            <!-- Hero Section -->
+            <section class="relative bg-c8/30 overflow-hidden">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 lg:py-32 flex flex-col lg:flex-row items-center gap-12">
+                    <div class="lg:w-1/2 text-center lg:text-left">
+                        <span class="text-c2 font-semibold tracking-widest uppercase text-xs sm:text-sm mb-4 block">Artesanía Mexicana</span>
+                        <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-c9 leading-tight mb-6">
+                            Raíces que toman forma, piezas que cuentan historias.
+                        </h2>
+                        <p class="text-lg text-c4 mb-8 max-w-xl mx-auto lg:mx-0 font-light">
+                            Taller Piel & Raíz es un espacio dedicado a la creación artesanal. Fundimos la tradición de los materiales naturales con el diseño contemporáneo.
+                        </p>
+                        <button onclick="navigate('catalogo')" class="px-8 py-4 bg-c2 text-c5 rounded-md hover:bg-c1 transition-colors custom-shadow text-lg font-medium inline-flex items-center gap-3">
+                            Explorar catálogo <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                    <div class="lg:w-1/2 w-full">
+                        <div class="aspect-[4/3] w-full rounded-lg overflow-hidden custom-shadow border-2 border-c8">
+                           <img src="img/foto_main.jpeg" alt="Taller Piel & Raíz" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Nuestra Esencia -->
+            <section class="py-20 bg-c5">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col lg:flex-row-reverse items-center gap-16">
+                        <div class="lg:w-1/2">
+                            <h3 class="font-serif text-3xl md:text-4xl font-bold text-c9 mb-6">Nuestra Esencia</h3>
+                            <p class="text-c4 mb-6 leading-relaxed">
+                                Creemos en el valor de lo hecho a mano. Cada corte, cada costura y cada acabado refleja horas de dedicación. Utilizamos materiales nobles que envejecen con dignidad, desarrollando una pátina única que narra la historia de quien los porta.
+                            </p>
+                            <ul class="space-y-4 mb-8">
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-leaf text-c1 mt-1"></i>
+                                    <span class="text-c4">Materiales 100% naturales y sostenibles.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-hand-holding-heart text-c1 mt-1"></i>
+                                    <span class="text-c4">Elaboración manual sin procesos industriales masivos.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-clock-rotate-left text-c1 mt-1"></i>
+                                    <span class="text-c4">Diseños atemporales creados para durar generaciones.</span>
+                                </li>
+                            </ul>
+                            <button onclick="navigate('nosotros')" class="text-c1 font-semibold hover:text-c2 transition-colors inline-flex items-center gap-2 border-b-2 border-c1 pb-1">
+                                Conoce más del taller <i class="fa-solid fa-arrow-right text-sm"></i>
+                            </button>
+                        </div>
+                        <div class="lg:w-1/2 w-full">
+                            <div class="aspect-square w-full md:w-4/5 mx-auto rounded-full overflow-hidden shadow-xl border-4 border-c8">
+                                <img src="img/foto_escencia.jpeg" alt="Nuestra Esencia" class="w-full h-full object-cover rounded-full">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Productos Destacados -->
+            <section class="py-20 bg-c8/20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-12">
+                        <h3 class="font-serif text-3xl md:text-4xl font-bold text-c9 mb-4">Piezas Destacadas</h3>
+                        <p class="text-c4 max-w-2xl mx-auto">Una selección de nuestras creaciones más representativas, donde la raíz y la piel convergen en perfecta armonía.</p>
+                    </div>
+
+                    <div id="destacados-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"></div>
+                </div>
+            </section>
+
+            <!-- El Proceso -->
+            <section class="py-20 bg-c9 text-c5">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-14">
+                        <span class="text-c6 font-semibold tracking-widest uppercase text-xs mb-3 block">Ejemplo Práctico: Elaboración de Llaveros</span>
+                        <h3 class="font-serif text-3xl md:text-4xl font-bold mb-4">El Proceso</h3>
+                        <p class="text-c8 max-w-2xl mx-auto font-light">Un ritual de transformación donde la materia cruda adquiere alma. Conoce paso a paso cómo elaboramos nuestros llaveros artesanales:</p>
+                    </div>
+
+                    <!-- Galería de 4 pasos con imágenes -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-14">
+                        <!-- Paso 1 -->
+                        <div class="bg-c4/35 rounded-xl overflow-hidden border border-c7/50 shadow-lg flex flex-col">
+                            <div class="aspect-[3/4] overflow-hidden bg-c4/50 relative">
+                                <img src="img/Proceso 1.jpeg" alt="Paso 1: Preparación de piezas, perforado y dos agujas" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                                <span class="absolute top-3 left-3 w-9 h-9 rounded-full bg-c1 text-c5 font-bold flex items-center justify-center shadow">1</span>
+                            </div>
+                            <div class="p-5 flex flex-col flex-grow">
+                                <h4 class="font-serif text-lg font-bold text-white mb-2">Preparación y Perforado</h4>
+                                <p class="text-sm text-c8 leading-relaxed">Corte de tira en piel café, presilla roja perforada, argolla metálica, hilo encerado y doble aguja listos.</p>
+                            </div>
+                        </div>
+
+                        <!-- Paso 2 -->
+                        <div class="bg-c4/35 rounded-xl overflow-hidden border border-c7/50 shadow-lg flex flex-col">
+                            <div class="aspect-[3/4] overflow-hidden bg-c4/50 relative">
+                                <img src="img/Proceso 2.jpeg" alt="Paso 2: Inicio de costura en cruz" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                                <span class="absolute top-3 left-3 w-9 h-9 rounded-full bg-c1 text-c5 font-bold flex items-center justify-center shadow">2</span>
+                            </div>
+                            <div class="p-5 flex flex-col flex-grow">
+                                <h4 class="font-serif text-lg font-bold text-white mb-2">Inicio de Costura</h4>
+                                <p class="text-sm text-c8 leading-relaxed">Ensamble de la argolla con la tira principal e inicio de la puntada en cruz con hilo blanco encerado.</p>
+                            </div>
+                        </div>
+
+                        <!-- Paso 3 -->
+                        <div class="bg-c4/35 rounded-xl overflow-hidden border border-c7/50 shadow-lg flex flex-col">
+                            <div class="aspect-[3/4] overflow-hidden bg-c4/50 relative">
+                                <img src="img/Proceso 3.jpeg" alt="Paso 3: Cierre de costura en cruz a dos agujas" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                                <span class="absolute top-3 left-3 w-9 h-9 rounded-full bg-c1 text-c5 font-bold flex items-center justify-center shadow">3</span>
+                            </div>
+                            <div class="p-5 flex flex-col flex-grow">
+                                <h4 class="font-serif text-lg font-bold text-white mb-2">Costura en Cruz Completa</h4>
+                                <p class="text-sm text-c8 leading-relaxed">Avance firme de la costura en X a dos agujas asegurando la sujeción de la presilla y la argolla.</p>
+                            </div>
+                        </div>
+
+                        <!-- Paso 4 -->
+                        <div class="bg-c4/35 rounded-xl overflow-hidden border border-c7/50 shadow-lg flex flex-col">
+                            <div class="aspect-[3/4] overflow-hidden bg-c4/50 relative">
+                                <img src="img/Proceso 4.jpeg" alt="Paso 4: Remate y comparativa de tonos" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                                <span class="absolute top-3 left-3 w-9 h-9 rounded-full bg-c1 text-c5 font-bold flex items-center justify-center shadow">4</span>
+                            </div>
+                            <div class="p-5 flex flex-col flex-grow">
+                                <h4 class="font-serif text-lg font-bold text-white mb-2">Remate y Variaciones</h4>
+                                <p class="text-sm text-c8 leading-relaxed">Hilo rematado y pieza terminada junto a la variante con presilla verde bosque lista para armar.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Video del Proceso -->
+                    <div class="max-w-4xl mx-auto rounded-xl overflow-hidden border-2 border-c7 bg-c4/40 shadow-xl">
+                        <video class="w-full aspect-video object-cover" controls>
+                            <source src="video/video_proceso.mp4" type="video/mp4">
+                            Tu navegador no soporta la reproducción de video.
+                        </video>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA -->
+            <section class="py-20 bg-c2 text-center text-c5">
+                <div class="max-w-3xl mx-auto px-4">
+                    <h2 class="font-serif text-3xl md:text-4xl font-bold mb-6">¿Buscas una pieza que cuente tu propia historia?</h2>
+                    <p class="mb-8 text-c8 text-lg font-light">Explora nuestra colección o contáctanos para proyectos personalizados.</p>
+                    <button onclick="navigate('catalogo')" class="px-8 py-4 bg-c5 text-c9 rounded-md hover:bg-c8 transition-colors custom-shadow text-lg font-medium">
+                        Ver Catálogo Completo
+                    </button>
+                </div>
+            </section>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- 2. VISTA: CATÁLOGO                             -->
+        <!-- ============================================== -->
+        <div id="view-catalogo" class="view-section">
+            <div class="bg-c8/30 py-12 border-b border-c8">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <h2 class="font-serif text-4xl font-bold text-c9 mb-4">Nuestro Catálogo</h2>
+                    <p class="text-c4 max-w-2xl mx-auto">Explora nuestras piezas artesanales. Cada artículo es único, con ligeras variaciones que son la firma del trabajo manual.</p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <!-- Buscador y Filtros -->
+                <div class="bg-c5 p-6 rounded-lg border border-c8 custom-shadow mb-12">
+                    <div class="flex flex-col md:flex-row gap-4 mb-4">
+                        <div class="flex-grow relative">
+                            <i class="fa-solid fa-search absolute left-4 top-1/2 -translate-y-1/2 text-c6"></i>
+                            <input id="filter-search" oninput="filterCatalog()" type="text" placeholder="Buscar por nombre, material o categoría..." class="w-full pl-12 pr-4 py-3 rounded-md border border-c8 bg-white focus:outline-none focus:border-c1 focus:ring-1 focus:ring-c1 text-c9">
+                        </div>
+                        <button onclick="resetFilters()" class="px-6 py-3 bg-c1 text-c5 rounded-md hover:bg-c2 transition-colors font-medium">
+                            Limpiar filtros
+                        </button>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-c1 uppercase tracking-wider mb-1">Categoría</label>
+                            <select id="filter-category" onchange="filterCatalog()" class="w-full p-2 border border-c8 rounded-md bg-white text-c4 focus:outline-none focus:border-c1">
+                                <option value="Todas">Todas</option>
+                                <option value="Marroquinería">Marroquinería</option>
+                                <option value="Accesorios">Accesorios</option>
+                                <option value="Hogar">Hogar</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-c1 uppercase tracking-wider mb-1">Material</label>
+                            <select id="filter-material" onchange="filterCatalog()" class="w-full p-2 border border-c8 rounded-md bg-white text-c4 focus:outline-none focus:border-c1">
+                                <option value="Todos">Todos</option>
+                                <option value="Piel">Piel</option>
+                                <option value="Madera">Madera</option>
+                                <option value="Mixto">Mixto</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-c1 uppercase tracking-wider mb-1">Precio</label>
+                            <select id="filter-price" onchange="filterCatalog()" class="w-full p-2 border border-c8 rounded-md bg-white text-c4 focus:outline-none focus:border-c1">
+                                <option value="Cualquiera">Cualquiera</option>
+                                <option value="Menos de $500">Menos de $500</option>
+                                <option value="$500 - $1,000">$500 - $1,000</option>
+                                <option value="Más de $1,000">Más de $1,000</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-c1 uppercase tracking-wider mb-1">Disponibilidad</label>
+                            <select id="filter-status" onchange="filterCatalog()" class="w-full p-2 border border-c8 rounded-md bg-white text-c4 focus:outline-none focus:border-c1">
+                                <option value="Todos">Todos</option>
+                                <option value="En Stock">En Stock</option>
+                                <option value="Bajo Pedido">Bajo Pedido</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center mb-6">
+                    <p id="catalog-count" class="text-sm text-c4 font-medium"></p>
+                </div>
+
+                <!-- Grid de Productos -->
+                <div id="catalogo-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+            </div>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- 3. VISTA: PRODUCTO (DETALLE)                   -->
+        <!-- ============================================== -->
+        <div id="view-producto" class="view-section">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <!-- Migas de pan -->
+                <nav class="text-sm text-c4 mb-8">
+                    <a href="#" onclick="event.preventDefault(); navigate('inicio')" class="hover:text-c1">Inicio</a> &gt; 
+                    <a href="#" onclick="event.preventDefault(); navigate('catalogo')" class="hover:text-c1">Catálogo</a> &gt; 
+                    <span id="detail-breadcrumb-cat" class="text-c4">Marroquinería</span> &gt; 
+                    <span id="detail-breadcrumb-name" class="text-c9 font-medium">Bolso "Tierra Viva"</span>
+                </nav>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                    <!-- Galería de Imágenes -->
+                    <div class="space-y-4">
+                        <div class="aspect-square w-full rounded-lg overflow-hidden custom-shadow border border-c8 bg-white">
+                            <img id="detail-main-img" src="img/foto_tierraviva.jpeg" alt="Producto" class="w-full h-full object-cover transition-all duration-300">
+                        </div>
+                        <div id="detail-thumbnails" class="flex gap-3 overflow-x-auto pb-1"></div>
+                    </div>
+
+                    <!-- Información -->
+                    <div class="flex flex-col">
+                        <h2 id="detail-title" class="font-serif text-3xl sm:text-4xl font-bold text-c9 mb-2">Bolso "Tierra Viva"</h2>
+                        <p id="detail-price" class="text-2xl font-bold text-c2 mb-4">$900 MXN</p>
+                        
+                        <div class="flex flex-wrap gap-3 mb-6">
+                            <span id="detail-category" class="px-3 py-1 bg-c8/50 text-c9 text-xs font-bold uppercase tracking-wider rounded">Marroquinería</span>
+                            <span id="detail-material" class="px-3 py-1 bg-c6/20 text-c9 text-xs font-bold uppercase tracking-wider rounded">Piel</span>
+                            <span id="detail-status" class="px-3 py-1 bg-c3/20 text-c9 text-xs font-bold uppercase tracking-wider rounded">En Stock</span>
+                        </div>
+
+                        <div class="prose prose-c4 mb-8">
+                            <h4 class="font-semibold text-c9 mb-1">Descripción</h4>
+                            <p id="detail-description" class="text-sm leading-relaxed mb-4"></p>
+                            
+                            <h4 class="font-semibold text-c9 mb-1">Materiales y Características</h4>
+                            <ul id="detail-features" class="text-sm space-y-1 list-disc pl-5 mb-4 text-c4"></ul>
+
+                            <h4 class="font-semibold text-c9 mb-1">La Historia Detrás</h4>
+                            <p id="detail-story" class="text-sm leading-relaxed italic border-l-4 border-c1 pl-4 text-c7"></p>
+                        </div>
+
+                        <div class="mt-auto pt-6 border-t border-c8 flex flex-wrap gap-4">
+                            <button id="detail-contact-btn" onclick="inquireProduct()" class="w-full sm:w-auto px-8 py-4 bg-c1 text-c5 rounded-md hover:bg-c2 transition-colors custom-shadow text-lg font-medium inline-flex items-center justify-center gap-3">
+                                <i class="fa-regular fa-envelope"></i> Consultar sobre esta pieza
+                            </button>
+                            <button onclick="navigate('catalogo')" class="w-full sm:w-auto px-6 py-4 border border-c8 text-c9 rounded-md hover:bg-c8/30 transition-colors text-base font-medium inline-flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-arrow-left"></i> Volver al catálogo
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- 4. VISTA: NOSOTROS                             -->
+        <!-- ============================================== -->
+        <div id="view-nosotros" class="view-section">
+            <div class="bg-c8/30 py-12 border-b border-c8">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <h2 class="font-serif text-4xl font-bold text-c9 mb-4">Nuestra Historia</h2>
+                    <p class="text-c4 max-w-2xl mx-auto">Conoce las manos y el corazón detrás de cada pieza que sale de nuestro taller.</p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-24">
+                
+                <!-- Origen -->
+                <div class="flex flex-col md:flex-row gap-12 items-center">
+                    <div class="md:w-1/2">
+                        <div class="aspect-[4/3] rounded-lg overflow-hidden custom-shadow border border-c8">
+                            <img src="img/foto_sobrenos.jpeg" alt="El Origen del Taller" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                    <div class="md:w-1/2">
+                        <h3 class="font-serif text-3xl font-bold text-c9 mb-4">El Origen del Taller</h3>
+                        <p class="text-c4 mb-4 leading-relaxed">
+                            Taller Piel & Raíz nació en 2017 con una premisa simple: rescatar el oficio manual que la industrialización estaba olvidando. Empezamos en un pequeño espacio, armados únicamente con herramientas heredadas, un trozo de piel de vaqueta y un profundo respeto por la materia prima.
+                        </p>
+                        <p class="text-c4 leading-relaxed">
+                            A lo largo de los años, hemos perfeccionado técnicas de talabartería tradicional y trabajo en madera, buscando siempre un equilibrio donde el diseño contemporáneo abrace las formas orgánicas que la naturaleza nos provee.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- El Artesano -->
+                <div class="bg-c8/20 p-8 md:p-12 rounded-xl border border-c8">
+                    <div class="max-w-3xl mx-auto text-center md:text-left">
+                        <span class="text-c1 font-semibold tracking-widest uppercase text-xs mb-2 block">Maestro Artesano</span>
+                        <h3 class="font-serif text-3xl font-bold text-c9 mb-4">Juan Armando Mota Celis</h3>
+                        <p class="text-c4 mb-4 leading-relaxed">
+                            Con 9 años de experiencia desde la fundación del taller en el manejo de cueros y maderas, Juan Armando lidera la visión creativa y técnica del espacio. Su formación, que combina el aprendizaje de viejos maestros talabarteros con un enfoque en diseño funcional, permite que las piezas de Piel & Raíz tengan un rigor estructural impecable y un alma innegablemente artesanal.
+                        </p>
+                        <blockquote class="italic text-c7 border-l-4 border-c2 pl-4 py-2 mt-6 text-left">
+                            "No impongo mi voluntad sobre la materia. Observo la piel, toco la madera, y dejo que ellas me digan qué forma quieren tomar."
+                        </blockquote>
+                    </div>
+                </div>
+
+                <!-- Filosofía -->
+                <div>
+                    <div class="text-center mb-12">
+                        <h3 class="font-serif text-3xl font-bold text-c9">Nuestra Filosofía</h3>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                        <div class="bg-c5 p-6 rounded-lg border border-c8 text-center">
+                            <i class="fa-solid fa-award text-3xl text-c1 mb-4"></i>
+                            <h4 class="font-bold text-c9 mb-2">Calidad sin Prisa</h4>
+                            <p class="text-sm text-c4">Respetamos los tiempos de secado, curtido y trabajo manual. La prisa es enemiga de la artesanía.</p>
+                        </div>
+                        <div class="bg-c5 p-6 rounded-lg border border-c8 text-center">
+                            <i class="fa-solid fa-fingerprint text-3xl text-c1 mb-4"></i>
+                            <h4 class="font-bold text-c9 mb-2">Identidad Única</h4>
+                            <p class="text-sm text-c4">Al usar pieles con sus marcas naturales y maderas con sus vetas, garantizamos que no existen dos piezas idénticas.</p>
+                        </div>
+                        <div class="bg-c5 p-6 rounded-lg border border-c8 text-center">
+                            <i class="fa-solid fa-seedling text-3xl text-c1 mb-4"></i>
+                            <h4 class="font-bold text-c9 mb-2">Respeto Material</h4>
+                            <p class="text-sm text-c4">Utilizamos procesos de curtido vegetal libres de metales pesados y aprovechamos madera de origen responsable.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- 5. VISTA: CONTACTO                             -->
+        <!-- ============================================== -->
+        <div id="view-contacto" class="view-section">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <div class="text-center mb-16">
+                    <h2 class="font-serif text-4xl font-bold text-c9 mb-4">Conversemos</h2>
+                    <p class="text-c4 max-w-2xl mx-auto">Ya sea para consultar por una pieza del catálogo, un proyecto a medida o simplemente para conocer más de nuestro oficio.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                    <!-- Formulario -->
+                    <div class="bg-c5 p-8 rounded-xl border border-c8 custom-shadow">
+                        <h3 class="font-serif text-2xl font-bold text-c9 mb-6">Envíanos un mensaje</h3>
+                        <form class="space-y-4" onsubmit="event.preventDefault();">
+                            <div>
+                                <label class="block text-sm font-medium text-c4 mb-1">Nombre completo</label>
+                                <input type="text" class="w-full p-3 rounded border border-c8 bg-white focus:border-c1 focus:ring-1 focus:ring-c1 outline-none">
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-c4 mb-1">Correo electrónico</label>
+                                    <input type="email" class="w-full p-3 rounded border border-c8 bg-white focus:border-c1 focus:ring-1 focus:ring-c1 outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-c4 mb-1">Teléfono</label>
+                                    <input type="tel" class="w-full p-3 rounded border border-c8 bg-white focus:border-c1 focus:ring-1 focus:ring-c1 outline-none">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-c4 mb-1">Mensaje</label>
+                                <textarea id="contact-message" rows="4" class="w-full p-3 rounded border border-c8 bg-white focus:border-c1 focus:ring-1 focus:ring-c1 outline-none"></textarea>
+                            </div>
+                            <button type="button" class="w-full py-3 bg-c9 text-c5 rounded hover:bg-c2 transition-colors font-medium mt-4">
+                                Enviar mensaje
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Datos y Mapa -->
+                    <div class="space-y-10">
+                        <div>
+                            <h3 class="font-serif text-2xl font-bold text-c9 mb-6">Datos de Contacto</h3>
+                            <div class="space-y-4 text-c4">
+                                <div class="flex items-start gap-4">
+                                    <i class="fa-solid fa-phone text-c1 mt-1"></i>
+                                    <div>
+                                        <p class="font-bold text-c9">Teléfono</p>
+                                        <p>+52 1 55 4542 1501</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-4">
+                                    <i class="fa-solid fa-envelope text-c1 mt-1"></i>
+                                    <div>
+                                        <p class="font-bold text-c9">Correo</p>
+                                        <p>motajuanarmando@gmail.com</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-4">
+                                    <i class="fa-solid fa-clock text-c1 mt-1"></i>
+                                    <div>
+                                        <p class="font-bold text-c9">Horario de atención</p>
+                                        <p>9 am a 6 pm</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-6 flex gap-4">
+                                <div class="w-10 h-10 rounded-full bg-c8 flex items-center justify-center text-c9 hover:bg-c1 hover:text-white transition-colors cursor-pointer">
+                                    <i class="fa-brands fa-instagram"></i>
+                                </div>
+                                <div class="w-10 h-10 rounded-full bg-c8 flex items-center justify-center text-c9 hover:bg-c1 hover:text-white transition-colors cursor-pointer">
+                                    <i class="fa-brands fa-facebook-f"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 class="font-serif text-2xl font-bold text-c9 mb-4">Visítanos</h3>
+                            <!-- Contenedor de Google Maps interactivo -->
+                            <div class="h-64 w-full rounded-lg border-2 border-c8 overflow-hidden custom-shadow">
+                                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3755.9895762316855!2d-99.22533992402404!3d19.713067931662806!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d22027e03a46b7%3A0xbaf9b7ee4efe978e!2sPlaza%20de%20la%20Cruz!5e0!3m2!1ses!2smx!4v1793947020792!5m2!1ses!2smx" class="w-full h-full border-0" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+       
+        <!-- 6. VISTA: LOGIN                                -->
+      
+        <div id="view-login" class="view-section">
+            <div class="min-h-[80vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+                <div class="max-w-md w-full space-y-8 bg-c5 p-10 rounded-2xl border border-c8 custom-shadow">
+                    <div class="text-center">
+                        <h2 class="font-serif text-3xl font-bold text-c9 tracking-tight">Taller Piel & Raíz</h2>
+                        <p class="mt-2 text-sm text-c4 uppercase tracking-wider font-semibold">Área de Administración</p>
+                    </div>
+                    <form class="mt-8 space-y-6" onsubmit="event.preventDefault(); navigate('admin');">
+                        <div class="rounded-md shadow-sm space-y-4">
+                            <div>
+                                <label for="usuario" class="block text-sm font-medium text-c4 mb-1">Usuario</label>
+                                <input id="usuario" name="usuario" type="text" class="appearance-none relative block w-full px-3 py-3 border border-c8 placeholder-c3 text-c9 rounded focus:outline-none focus:ring-c1 focus:border-c1 focus:z-10 sm:text-sm bg-white" placeholder="Usuario administrador">
+                            </div>
+                            <div>
+                                <label for="password" class="block text-sm font-medium text-c4 mb-1">Contraseña</label>
+                                <input id="password" name="password" type="password" class="appearance-none relative block w-full px-3 py-3 border border-c8 placeholder-c3 text-c9 rounded focus:outline-none focus:ring-c1 focus:border-c1 focus:z-10 sm:text-sm bg-white" placeholder="••••••••">
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <input id="remember-me" name="remember-me" type="checkbox" class="h-4 w-4 text-c1 focus:ring-c1 border-c8 rounded">
+                                <label for="remember-me" class="ml-2 block text-sm text-c4">
+                                    Recordarme
+                                </label>
+                            </div>
+
+                            <div class="text-sm">
+                                <a href="#" class="font-medium text-c1 hover:text-c2">
+                                    ¿Olvidaste tu contraseña?
+                                </a>
+                            </div>
+                        </div>
+
+                        <div>
+                            <button type="submit" class="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-c9 hover:bg-c2 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-c9 transition-colors">
+                                Iniciar sesión
+                            </button>
+                        </div>
+                    </form>
+                    <div class="mt-6 text-center">
+                        <button onclick="navigate('inicio')" class="text-sm text-c7 hover:text-c2 flex items-center justify-center gap-2 w-full">
+                            <i class="fa-solid fa-arrow-left"></i> Volver al sitio público
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ============================================== -->
+    <!-- 7. VISTA: ADMIN (DASHBOARD COMPLETO)           -->
+    <!-- ============================================== -->
+    <div id="view-admin" class="view-section h-screen overflow-hidden bg-c5 hidden">
+        <div class="flex h-full">
+            <!-- Sidebar -->
+            <aside class="w-64 bg-c9 text-c5 flex-shrink-0 flex flex-col transition-all duration-300">
+                <div class="h-20 flex items-center px-6 border-b border-c7/30">
+                    <h2 class="font-serif text-xl font-bold text-white tracking-wider">Taller Admin</h2>
+                </div>
+                <nav class="flex-1 overflow-y-auto py-4 space-y-1">
+                    <a href="#" class="bg-c2 text-white group flex items-center px-6 py-3 text-sm font-medium">
+                        <i class="fa-solid fa-chart-line w-6 text-center mr-3"></i> Dashboard
+                    </a>
+                    <a href="#" class="text-c8 hover:bg-c7/50 hover:text-white group flex items-center px-6 py-3 text-sm font-medium transition-colors">
+                        <i class="fa-solid fa-box-open w-6 text-center mr-3"></i> Productos
+                    </a>
+                    <a href="#" class="text-c8 hover:bg-c7/50 hover:text-white group flex items-center px-6 py-3 text-sm font-medium transition-colors">
+                        <i class="fa-solid fa-tags w-6 text-center mr-3"></i> Categorías
+                    </a>
+                    <a href="#" class="text-c8 hover:bg-c7/50 hover:text-white group flex items-center px-6 py-3 text-sm font-medium transition-colors">
+                        <i class="fa-solid fa-photo-film w-6 text-center mr-3"></i> Multimedia
+                    </a>
+                    <a href="#" class="text-c8 hover:bg-c7/50 hover:text-white group flex items-center px-6 py-3 text-sm font-medium transition-colors">
+                        <i class="fa-solid fa-gear w-6 text-center mr-3"></i> Configuración
+                    </a>
+                </nav>
+                <div class="p-4 border-t border-c7/30">
+                    <button onclick="navigate('inicio')" class="w-full flex items-center px-2 py-2 text-sm font-medium text-c8 hover:text-white hover:bg-c7/50 rounded transition-colors">
+                        <i class="fa-solid fa-right-from-bracket w-6 text-center mr-2"></i> Cerrar sesión
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Main Content Admin -->
+            <main class="flex-1 flex flex-col overflow-hidden">
+                <!-- Topbar Admin -->
+                <header class="h-20 bg-white border-b border-c8 flex items-center justify-between px-8">
+                    <h2 class="text-xl font-bold text-c9">Inicio / Dashboard</h2>
+                    <div class="flex items-center gap-4">
+                        <span class="text-sm text-c4 font-medium">Bienvenido, Admin</span>
+                        <div class="w-10 h-10 rounded-full bg-c1 text-white flex items-center justify-center font-bold">
+                            A
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Dashboard Content -->
+                <div class="flex-1 overflow-y-auto p-8 bg-c8/10">
+                    
+                    <!-- Stats Cards -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                        <div class="bg-white p-6 rounded-lg border border-c8 shadow-sm flex items-center">
+                            <div class="w-12 h-12 rounded bg-c1/10 text-c1 flex items-center justify-center text-xl mr-4">
+                                <i class="fa-solid fa-box"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-c4 uppercase">Total Productos</p>
+                                <p id="admin-total-count" class="text-2xl font-bold text-c9">17</p>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg border border-c8 shadow-sm flex items-center">
+                            <div class="w-12 h-12 rounded bg-green-100 text-green-700 flex items-center justify-center text-xl mr-4">
+                                <i class="fa-solid fa-check-circle"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-c4 uppercase">Activos en Web</p>
+                                <p id="admin-active-count" class="text-2xl font-bold text-c9">17</p>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg border border-c8 shadow-sm flex items-center">
+                            <div class="w-12 h-12 rounded bg-c3/20 text-c9 flex items-center justify-center text-xl mr-4">
+                                <i class="fa-solid fa-tags"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-c4 uppercase">Categorías</p>
+                                <p class="text-2xl font-bold text-c9">3</p>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg border border-c8 shadow-sm flex items-center">
+                            <div class="w-12 h-12 rounded bg-blue-100 text-blue-700 flex items-center justify-center text-xl mr-4">
+                                <i class="fa-solid fa-video"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-c4 uppercase">Videos subidos</p>
+                                <p class="text-2xl font-bold text-c9">5</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Products Table Header -->
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-lg font-bold text-c9">Últimos Productos Registrados</h3>
+                        <button class="px-4 py-2 bg-c1 text-white rounded hover:bg-c2 transition-colors text-sm font-medium flex items-center gap-2 shadow-sm">
+                            <i class="fa-solid fa-plus"></i> Agregar producto
+                        </button>
+                    </div>
+
+                    <!-- Products Table -->
+                    <div class="bg-white border border-c8 rounded-lg overflow-hidden shadow-sm">
+                        <table class="min-w-full divide-y divide-c8">
+                            <thead class="bg-c8/30">
+                                <tr>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-semibold text-c9 uppercase tracking-wider">Imagen</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-semibold text-c9 uppercase tracking-wider">Producto</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-semibold text-c9 uppercase tracking-wider">Categoría</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-semibold text-c9 uppercase tracking-wider">Precio</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-semibold text-c9 uppercase tracking-wider">Estado</th>
+                                    <th scope="col" class="px-6 py-3 text-right text-xs font-semibold text-c9 uppercase tracking-wider">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-products-tbody" class="bg-white divide-y divide-c8"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <footer id="main-footer" class="bg-c9 text-c5 border-t border-c2 pt-16 pb-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+                <div>
+                    <h2 class="font-serif text-2xl font-bold mb-4 text-white">Taller Piel & Raíz</h2>
+                    <p class="text-c8 text-sm leading-relaxed mb-4">Raíces que toman forma, piezas que cuentan historias.</p>
+                    <div class="flex space-x-4">
+                        <div class="w-8 h-8 rounded-full bg-c1 flex items-center justify-center hover:bg-c2 transition-colors cursor-pointer"><i class="fa-brands fa-instagram text-sm"></i></div>
+                        <div class="w-8 h-8 rounded-full bg-c1 flex items-center justify-center hover:bg-c2 transition-colors cursor-pointer"><i class="fa-brands fa-facebook-f text-sm"></i></div>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="font-bold text-white mb-4 uppercase tracking-wider text-sm">Navegación</h3>
+                    <ul class="space-y-2 text-sm text-c8">
+                        <li><button onclick="navigate('inicio')" class="hover:text-c1 transition-colors">Inicio</button></li>
+                        <li><button onclick="navigate('catalogo')" class="hover:text-c1 transition-colors">Catálogo</button></li>
+                        <li><button onclick="navigate('nosotros')" class="hover:text-c1 transition-colors">Nosotros</button></li>
+                        <li><button onclick="navigate('contacto')" class="hover:text-c1 transition-colors">Contacto</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold text-white mb-4 uppercase tracking-wider text-sm">Contacto</h3>
+                    <ul class="space-y-2 text-sm text-c8">
+                        <li><i class="fa-solid fa-phone mr-2 text-c1"></i> +52 1 55 4542 1501</li>
+                        <li><i class="fa-solid fa-envelope mr-2 text-c1"></i> motajuanarmando@gmail.com</li>
+                        <li><i class="fa-solid fa-location-dot mr-2 text-c1"></i><a href="https://maps.app.goo.gl/YQiqKFHkRGXeTqsx5">Ubicación</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-c7/50 pt-8 text-center text-sm text-c8">
+                <p>&copy; <script>document.write(new Date().getFullYear())</script> Taller Piel & Raíz. Todos los derechos reservados. Diseño Visual.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Base de datos de productos del taller
+        const PRODUCTS = [
+            {
+                        "id": "bolso-tierra-viva",
+                        "name": "Bolso \"Tierra Viva\"",
+                        "category": "Marroquinería",
+                        "material": "Mixto",
+                        "price": 900,
+                        "status": "En Stock",
+                        "featured": true,
+                        "shortDesc": "Piel de curtido vegetal y asa de raíz tallada.",
+                        "description": "Un bolso diseñado para acompañarte en tu día a día, fusionando la resistencia de la piel de res de curtido vegetal con la belleza rústica de un asa tallada a mano a partir de raíz recuperada.",
+                        "features": [
+                                    "Piel de res premium (curtido vegetal).",
+                                    "Asa de raíz de nogal tallada a mano.",
+                                    "Herrajes de latón macizo antioxidante.",
+                                    "Costura a dos agujas con hilo encerado de alta tenacidad.",
+                                    "Dimensiones: 30cm x 25cm x 12cm."
+                        ],
+                        "story": "\"Inspirado en la firmeza de los árboles centenarios, este diseño nació de la necesidad de crear un objeto que se anclara a la tierra pero que estuviera listo para moverse. Cada asa es única porque la naturaleza dictó su forma original.\"",
+                        "images": [
+                                    "img/foto_tierraviva.jpeg"
+                        ]
+            },
+            {
+                        "id": "cartera-legado",
+                        "name": "Cartera \"Legado\"",
+                        "category": "Accesorios",
+                        "material": "Piel",
+                        "price": 350,
+                        "status": "En Stock",
+                        "featured": true,
+                        "shortDesc": "Cuero bruñido a mano, costura artesanal.",
+                        "description": "Cartera clásica de perfil delgado elaborada en cuero bruñido a mano que suaviza su textura y oscurece su tono con el uso cotidiano.",
+                        "features": [
+                                    "Cuero genuino de curtido vegetal bruñido a mano.",
+                                    "Ranuras interiores para tarjetas y compartimento amplio para billetes.",
+                                    "Cantos pulidos artesanalmente.",
+                                    "Costura reforzada de alta resistencia."
+                        ],
+                        "story": "\"Pensada para heredarse y acompañar décadas de historia cotidiana en el bolsillo, adquiriendo el carácter único de su dueño.\"",
+                        "images": [
+                                    "img/foto_legado.jpeg"
+                        ]
+            },
+            {
+                        "id": "cangurera-nogal",
+                        "name": "Cangurera \"Nogal\"",
+                        "category": "Accesorios",
+                        "material": "Mixto",
+                        "price": 850,
+                        "status": "En Stock",
+                        "featured": true,
+                        "shortDesc": "Madera sólida y detalles en piel genuina.",
+                        "description": "Pieza híbrida de carácter escultórico que combina estructura de madera sólida con acabados y correa ajustable en piel genuina.",
+                        "features": [
+                                    "Cuerpo en madera sólida de nogal tratada con aceites naturales.",
+                                    "Solapa, interiores y correa ajustable en piel genuina.",
+                                    "Herrajes metálicos de alta durabilidad.",
+                                    "Diseño ergonómico para cintura o uso cruzado."
+                        ],
+                        "story": "\"El encuentro exacto entre la calidez de la carpintería fina y la flexibilidad de la talabartería tradicional.\"",
+                        "images": [
+                                    "img/foto_cangurera.jpeg"
+                        ]
+            },
+            {
+                        "id": "mochila-manantial",
+                        "name": "Mochila Portafolio \"Manantial\"",
+                        "category": "Marroquinería",
+                        "material": "Piel",
+                        "price": 1950,
+                        "status": "Bajo Pedido",
+                        "featured": true,
+                        "shortDesc": "Mochila tipo portafolio en vaqueta natural con doble bolsillo frontal y grabado caligráfico.",
+                        "description": "Pieza insignia confeccionada en piel de vaqueta natural que adquiere una pátina dorada con el sol y el uso. Cuenta con solapa frontal de doble hebilla metálica, dos bolsas exteriores de acceso rápido, asa superior reforzada y tirantes ajustables.",
+                        "features": [
+                                    "Piel de vaqueta natural de primera calidad.",
+                                    "Dos bolsillos frontales con cierre de hebilla metálica.",
+                                    "Asa superior de mano y tirantes ajustables para espalda.",
+                                    "Respaldo personalizable con pirograbado caligráfico a mano."
+                        ],
+                        "story": "\"Sobre toda cosa guardada, guarda tu corazón; porque de él mana tu vida. Cada trazo pirograbado convierte este portafolio en una pieza irrepetible.\"",
+                        "images": [
+                                    "img/Mochila 2.jpeg",
+                                    "img/Mochila.jpeg"
+                        ]
+            },
+            {
+                        "id": "cartera-sendero",
+                        "name": "Cartera Larga \"Sendero\"",
+                        "category": "Accesorios",
+                        "material": "Piel",
+                        "price": 500,
+                        "status": "En Stock",
+                        "featured": false,
+                        "shortDesc": "Cartera larga tipo zip-around en piel café oscuro, costura blanca y monedero interno.",
+                        "description": "Cartera de formato largo confeccionada en piel café rústica con grabado del sello del taller en la portada y cierre metálico perimetral. Su interior de gran capacidad incluye múltiples ranuras para tarjetas, divisiones dobles para billetes y un compartimento central con cierre.",
+                        "features": [
+                                    "Piel café rústica con sello del taller grabado en bajo relieve.",
+                                    "Cierre metálico perimetral completo con jaladera de piel.",
+                                    "Monedero central independiente con cierre.",
+                                    "Múltiples tarjeteros y doble compartimento para billetes."
+                        ],
+                        "story": "\"Diseñada para mantener todo en orden durante los días más intensos, combinando elegancia rústica y máxima capacidad.\"",
+                        "images": [
+                                    "img/Cartera cafe larga.jpeg",
+                                    "img/Interior Cartera.jpeg"
+                        ]
+            },
+            {
+                        "id": "alforja-arraigo",
+                        "name": "Alforja de Manubrio \"Arraigo\"",
+                        "category": "Marroquinería",
+                        "material": "Piel",
+                        "price": 480,
+                        "status": "Bajo Pedido",
+                        "featured": false,
+                        "shortDesc": "Cilindro portaherramientas en vaqueta cincelada a mano con correas de hebilla.",
+                        "description": "Estuche cilíndrico rígido elaborado en piel de vaqueta natural con cenefas cinceladas artesanalmente y grabado personalizado a mano. Incluye doble correa cosida con hebillas metálicas para fijarlo al manubrio o cuadro de bicicleta o motocicleta.",
+                        "features": [
+                                    "Piel de vaqueta natural cincelada golpe a golpe a mano.",
+                                    "Pirograbado caligráfico personalizado a pedido.",
+                                    "Doble correa ajustable con hebillas metálicas.",
+                                    "Estructura cilíndrica rígida que protege herramientas o accesorios."
+                        ],
+                        "story": "\"Un homenaje a la tradición talabartera aplicado a la movilidad urbana y de ruta.\"",
+                        "images": [
+                                    "img/Cilindro.jpeg",
+                                    "img/Cilindro proceso.jpeg"
+                        ]
+            },
+            {
+                        "id": "cartera-barro-rojo",
+                        "name": "Cartera \"Barro Rojo\"",
+                        "category": "Accesorios",
+                        "material": "Piel",
+                        "price": 350,
+                        "status": "En Stock",
+                        "featured": false,
+                        "shortDesc": "Piel genuina en tono carmesí con lomo café chocolate, doble costura y broche labrado.",
+                        "description": "Cartera bifold elaborada y cosida a mano que combina piel lisa en rojo profundo con un lomo contrastante en tono café oscuro. Cuenta con compartimentos amplios para tarjetas, espacio para billetes, solapa con broche metálico labrado y el sello del taller grabado en bajo relieve.",
+                        "features": [
+                                    "Combinación bicolor en piel rojo carmesí y café chocolate.",
+                                    "Doble costura reforzada en lomo y bordes.",
+                                    "Broche metálico labrado de estilo vintage y sello grabado.",
+                                    "Compartimentos interiores para tarjetas y billetes."
+                        ],
+                        "story": "\"El contraste de la tierra húmeda y el barro cocido llevado a una pieza vibrante de uso diario.\"",
+                        "images": [
+                                    "img/Elaboracion Cartera.jpeg",
+                                    "img/Cartera roja.jpeg",
+                                    "img/Cartera Roja 2.jpeg"
+                        ]
+            },
+            {
+                        "id": "estuchera-travesia",
+                        "name": "Estuchera \"Travesía\"",
+                        "category": "Accesorios",
+                        "material": "Piel",
+                        "price": 300,
+                        "status": "En Stock",
+                        "featured": false,
+                        "shortDesc": "Estuchera cilíndrica de piel acabado vintage con asa lateral y cierre reforzado.",
+                        "description": "Estuche multiusos confeccionado en piel de acabado rústico que adquiere una pátina única con el uso. Incluye asa lateral de agarre, cierre superior resistente y el emblema del taller grabado en bajo relieve, ideal para plumas, herramientas pequeñas o artículos personales.",
+                        "features": [
+                                    "Piel tipo crazy horse con vetas y acabado vintage.",
+                                    "Asa lateral reforzada con costura contrastante.",
+                                    "Cierre superior metálico de apertura amplia.",
+                                    "Emblema del taller grabado al centro."
+                        ],
+                        "story": "\"Pensada para acompañar libretas, plumas y herramientas en cada viaje o jornada creativa.\"",
+                        "images": [
+                                    "img/Estucheras.jpeg",
+                                    "img/Estucheras 2.jpeg"
+                        ]
+            },
+            {
+                        "id": "tarjetero-bellota",
+                        "name": "Tarjetero \"Bellota\"",
+                        "category": "Accesorios",
+                        "material": "Piel",
+                        "price": 250,
+                        "status": "En Stock",
+                        "featured": false,
+                        "shortDesc": "Tarjetero tipo fuelle en piel café envejecida con costura dorada y cierre superior.",
+                        "description": "Tarjetero artesanal de estructura expandible confeccionado en piel café con acabado rústico y costuras contrastantes en hilo encerado dorado. Cuenta con solapa frontal de doble broche metálico negro, fuelle interno para múltiples tarjetas y billetes doblados, más un bolsillo superior con cierre dedicado para monedas.",
+                        "features": [
+                                    "Estructura tipo acordeón expandible de gran capacidad.",
+                                    "Solapa frontal con doble broche metálico negro.",
+                                    "Bolsillo superior independiente con cierre para monedas.",
+                                    "Costura artesanal en hilo encerado dorado."
+                        ],
+                        "story": "\"Compacto por fuera y sorprendentemente espacioso por dentro, como el fruto del roble.\"",
+                        "images": [
+                                    "img/Tarjetero 3.jpeg",
+                                    "img/Tarjetero.jpeg",
+                                    "img/Tarjetero 2.jpeg"
+                        ]
+            },
+            {
+                        "id": "cinturon-caoba",
+                        "name": "Cinturón \"Caoba\"",
+                        "category": "Accesorios",
+                        "material": "Piel",
+                        "price": 250,
+                        "status": "En Stock",
+                        "featured": false,
+                        "shortDesc": "Cinturón artesanal en piel tono borgoña con pespunte dorado y hebilla clásica cromada.",
+                        "description": "Cinturón confeccionado en piel lisa color vino tinto profundo con doble costura perimetral en hilo dorado, trabilla cosida a juego y hebilla metálica curva pulida.",
+                        "features": [
+                                    "Piel genuina de res en tono borgoña / caoba.",
+                                    "Doble costura perimetral en hilo dorado.",
+                                    "Hebilla metálica pulida de corte clásico.",
+                                    "Trabilla reforzada a juego."
+                        ],
+                        "story": "\"Un tono profundo y distinguido que eleva tanto un atuendo casual como uno formal.\"",
+                        "images": [
+                                    "img/Cinturon 1.jpeg"
+                        ]
+            },
+            {
+                        "id": "cinturon-corteza",
+                        "name": "Cinturón \"Corteza\"",
+                        "category": "Accesorios",
+                        "material": "Piel",
+                        "price": 250,
+                        "status": "En Stock",
+                        "featured": false,
+                        "shortDesc": "Cinturón de piel texturizada tono miel con costura blanca contrastante y acabado rústico.",
+                        "description": "Cinturón elaborado en piel color miel con textura natural vetada que resalta el carácter orgánico del cuero, rematado con doble costura blanca contrastante y hebilla cromada.",
+                        "features": [
+                                    "Piel natural tono miel con vetas orgánicas únicas.",
+                                    "Doble costura perimetral en hilo blanco.",
+                                    "Hebilla metálica resistente de acabado pulido.",
+                                    "Alta flexibilidad y durabilidad."
+                        ],
+                        "story": "\"Cada tira conserva las marcas y textura natural de la piel, haciendo que ningún cinturón sea igual a otro.\"",
+                        "images": [
+                                    "img/Cinturon 2.jpeg"
+                        ]
+            },
+            {
+                        "id": "cinturon-fuerza",
+                        "name": "Cinturón \"Fuerza\"",
+                        "category": "Accesorios",
+                        "material": "Piel",
+                        "price": 250,
+                        "status": "En Stock",
+                        "featured": false,
+                        "shortDesc": "Cinturón en piel café chocolate oscuro con doble costura blanca y hebilla cuadrada.",
+                        "description": "Cinturón robusto en piel lisa color café chocolate oscuro, con doble pespunte en hilo blanco contrastante y hebilla metálica rectangular de líneas firmes.",
+                        "features": [
+                                    "Piel gruesa en tono café chocolate oscuro.",
+                                    "Doble costura blanca de refuerzo perimetral.",
+                                    "Hebilla metálica rectangular de alta resistencia.",
+                                    "Acabado liso resistente al uso diario."
+                        ],
+                        "story": "\"Firmeza y sobriedad pensadas para resistir el ritmo del trabajo y la vida cotidiana.\"",
+                        "images": [
+                                    "img/Cinturon 3.jpeg"
+                        ]
+            },
+            {
+                        "id": "tarjetero-bosque",
+                        "name": "Tarjetero \"Bosque\"",
+                        "category": "Accesorios",
+                        "material": "Piel",
+                        "price": 220,
+                        "status": "En Stock",
+                        "featured": false,
+                        "shortDesc": "Cartera compacta tipo acordeón en piel genuina con broche labrado y monedero central.",
+                        "description": "Tarjetero multifunción cosido a mano, disponible en piel verde bosque con costura blanca y negro con costura ocre. Su diseño tipo acordeón organiza tarjetas, billetes doblados y monedas en un cierre central seguro.",
+                        "features": [
+                                    "Disponible en tonos verde bosque y negro mate.",
+                                    "Tres divisiones internas: tarjetero, monedero con cierre y billetes.",
+                                    "Solapa con grabado del taller y broche metálico cobrizo labrado.",
+                                    "Tamaño de bolsillo ultra práctico."
+                        ],
+                        "story": "\"Todo lo indispensable en la palma de la mano, con los tonos profundos de la sombra del bosque.\"",
+                        "images": [
+                                    "img/Cartera chiquita.jpeg",
+                                    "img/Cartera chiquita interior.jpeg"
+                        ]
+            },
+            {
+                        "id": "portanavajas-montaraz",
+                        "name": "Portanavajas \"Montaraz\"",
+                        "category": "Accesorios",
+                        "material": "Piel",
+                        "price": 200,
+                        "status": "En Stock",
+                        "featured": false,
+                        "shortDesc": "Funda hormada en piel café con solapa cincelada a mano, broche labrado y presilla.",
+                        "description": "Portanavajas artesanal moldeado a mano en piel de vaqueta para proteger navajas multiusos o plegables. Presenta un trabajo de cincelado geométrico tipo petate en la tapa frontal, costura gruesa en hilo encerado blanco y pasador trasero reforzado para cinturón.",
+                        "features": [
+                                    "Hormado artesanal en húmedo ajustado al volumen de la navaja.",
+                                    "Solapa cincelada a mano con patrón geométrico.",
+                                    "Broche de presión metálico envejecido y costura encerada.",
+                                    "Presilla trasera reforzada para sujetar al cinturón."
+                        ],
+                        "story": "\"Herramienta protegida con oficio: moldeada pieza por pieza para un ajuste firme y seguro.\"",
+                        "images": [
+                                    "img/PortaNavajas 2.jpeg",
+                                    "img/PortaNavajas.jpeg",
+                                    "img/PortaNavajas 3.jpeg"
+                        ]
+            },
+            {
+                        "id": "llaveros-colores",
+                        "name": "Llaveros \"Colores\"",
+                        "category": "Accesorios",
+                        "material": "Piel",
+                        "price": 60,
+                        "status": "En Stock",
+                        "featured": false,
+                        "shortDesc": "Piel de res, curtido vegetal en tonos variados.",
+                        "description": "Llaveros artesanales elaborados a partir de recortes seleccionados de piel de curtido vegetal en diversos tonos, rematados con herraje metálico resistente y costura manual.",
+                        "features": [
+                                    "Piel de res de curtido vegetal en variedad de colores.",
+                                    "Argolla y remache metálico de alta resistencia.",
+                                    "Aprovechamiento responsable de retazos del taller.",
+                                    "Ligero, duradero y práctico."
+                        ],
+                        "story": "\"Pequeños fragmentos de piel que cobran nueva vida para acompañarte todos los días.\"",
+                        "images": [
+                                    "img/foto_llaveros.jpeg"
+                        ]
+            }
+];
+
+        let currentProduct = PRODUCTS[0];
+
+        function formatPrice(price) {
+            return '$' + price.toLocaleString('es-MX') + ' MXN';
+        }
+
+        // Renderizar tarjetas destacadas en Inicio
+        function renderFeatured() {
+            const container = document.getElementById('destacados-grid');
+            if (!container) return;
+            const featured = PRODUCTS.filter(p => p.featured).slice(0, 4);
+            container.innerHTML = featured.map(p => `
+                <div class="bg-c5 rounded-lg overflow-hidden custom-shadow group hover:-translate-y-1 transition-transform duration-300 flex flex-col">
+                    <div class="h-64 overflow-hidden cursor-pointer" onclick="openProduct('${p.id}')">
+                        <img src="${p.images[0]}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <p class="text-xs text-c1 font-semibold uppercase tracking-wider mb-2">${p.category}</p>
+                        <h4 class="font-serif text-xl font-bold text-c9 mb-2 group-hover:text-c2 transition-colors cursor-pointer" onclick="openProduct('${p.id}')">${p.name}</h4>
+                        <p class="text-sm text-c4 mb-4 flex-grow">${p.shortDesc}</p>
+                        <div class="flex justify-between items-center pt-2">
+                            <span class="text-lg font-bold text-c9">${formatPrice(p.price)}</span>
+                            <button onclick="openProduct('${p.id}')" class="text-c2 hover:text-c1 font-medium text-sm">Ver pieza</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Renderizar catálogo completo o filtrado
+        function renderCatalog(list = PRODUCTS) {
+            const container = document.getElementById('catalogo-grid');
+            const countEl = document.getElementById('catalog-count');
+            if (!container) return;
+
+            if (countEl) {
+                countEl.textContent = `Mostrando ${list.length} de ${PRODUCTS.length} piezas artesanales`;
+            }
+
+            if (list.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full text-center py-12 bg-c5 rounded-lg border border-c8">
+                        <p class="font-serif text-xl text-c9 mb-2">No encontramos piezas con esos filtros</p>
+                        <p class="text-sm text-c4 mb-4">Prueba cambiando los criterios de búsqueda.</p>
+                        <button onclick="resetFilters()" class="px-5 py-2 bg-c1 text-c5 rounded hover:bg-c2 transition-colors text-sm font-medium">Ver todas las piezas</button>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = list.map(p => {
+                const badgeClass = p.status === 'En Stock'
+                    ? 'bg-c3/20 text-c9'
+                    : 'bg-c1/10 text-c1 border border-c1';
+                const extraPhotos = p.images.length > 1
+                    ? `<span class="absolute bottom-3 left-3 bg-c9/80 text-c5 text-xs px-2.5 py-1 rounded-full backdrop-blur-sm"><i class="fa-regular fa-images mr-1"></i>${p.images.length} fotos</span>`
+                    : '';
+                return `
+                    <div class="bg-c5 rounded-lg overflow-hidden border border-c8 group hover:shadow-lg transition-all duration-300 flex flex-col">
+                        <div class="h-72 relative overflow-hidden cursor-pointer" onclick="openProduct('${p.id}')">
+                            <img src="${p.images[0]}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            ${extraPhotos}
+                        </div>
+                        <div class="p-6 relative flex flex-col flex-grow">
+                            <span class="absolute top-4 right-4 ${badgeClass} text-xs font-bold px-2 py-1 rounded">${p.status}</span>
+                            <p class="text-xs text-c1 font-semibold uppercase tracking-wider mb-1">${p.category} · ${p.material}</p>
+                            <h4 class="font-serif text-xl font-bold text-c9 mb-1 cursor-pointer hover:text-c2 transition-colors" onclick="openProduct('${p.id}')">${p.name}</h4>
+                            <p class="text-sm text-c7 mb-4 flex-grow">${p.shortDesc}</p>
+                            <div class="flex justify-between items-center border-t border-c8 pt-4 mt-auto">
+                                <span class="text-xl font-bold text-c2">${formatPrice(p.price)}</span>
+                                <button onclick="openProduct('${p.id}')" class="px-4 py-2 bg-c1 text-c5 rounded hover:bg-c2 transition-colors text-sm font-medium">Ver producto</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function filterCatalog() {
+            const query = (document.getElementById('filter-search')?.value || '').toLowerCase().trim();
+            const cat = document.getElementById('filter-category')?.value || 'Todas';
+            const mat = document.getElementById('filter-material')?.value || 'Todos';
+            const priceRange = document.getElementById('filter-price')?.value || 'Cualquiera';
+            const status = document.getElementById('filter-status')?.value || 'Todos';
+
+            const filtered = PRODUCTS.filter(p => {
+                const matchesQuery = !query ||
+                    p.name.toLowerCase().includes(query) ||
+                    p.shortDesc.toLowerCase().includes(query) ||
+                    p.category.toLowerCase().includes(query) ||
+                    p.material.toLowerCase().includes(query);
+                const matchesCat = cat === 'Todas' || p.category === cat;
+                const matchesMat = mat === 'Todos' || p.material === mat;
+                const matchesStatus = status === 'Todos' || p.status === status;
+
+                let matchesPrice = true;
+                if (priceRange === 'Menos de $500') matchesPrice = p.price < 500;
+                else if (priceRange === '$500 - $1,000') matchesPrice = p.price >= 500 && p.price <= 1000;
+                else if (priceRange === 'Más de $1,000') matchesPrice = p.price > 1000;
+
+                return matchesQuery && matchesCat && matchesMat && matchesPrice && matchesStatus;
+            });
+
+            renderCatalog(filtered);
+        }
+
+        function resetFilters() {
+            if (document.getElementById('filter-search')) document.getElementById('filter-search').value = '';
+            if (document.getElementById('filter-category')) document.getElementById('filter-category').value = 'Todas';
+            if (document.getElementById('filter-material')) document.getElementById('filter-material').value = 'Todos';
+            if (document.getElementById('filter-price')) document.getElementById('filter-price').value = 'Cualquiera';
+            if (document.getElementById('filter-status')) document.getElementById('filter-status').value = 'Todos';
+            renderCatalog(PRODUCTS);
+        }
+
+        // Abrir detalle de un producto específico
+        function openProduct(productId) {
+            const product = PRODUCTS.find(p => p.id === productId) || PRODUCTS[0];
+            currentProduct = product;
+
+            document.getElementById('detail-breadcrumb-cat').textContent = product.category;
+            document.getElementById('detail-breadcrumb-name').textContent = product.name;
+            document.getElementById('detail-title').textContent = product.name;
+            document.getElementById('detail-price').textContent = formatPrice(product.price);
+            document.getElementById('detail-category').textContent = product.category;
+            document.getElementById('detail-material').textContent = product.material;
+            document.getElementById('detail-status').textContent = product.status;
+            document.getElementById('detail-description').textContent = product.description;
+            document.getElementById('detail-story').textContent = product.story;
+
+            const featuresList = document.getElementById('detail-features');
+            featuresList.innerHTML = product.features.map(f => `<li>${f}</li>`).join('');
+
+            const mainImg = document.getElementById('detail-main-img');
+            mainImg.src = product.images[0];
+            mainImg.alt = product.name;
+
+            const thumbsContainer = document.getElementById('detail-thumbnails');
+            if (product.images.length > 1) {
+                thumbsContainer.innerHTML = product.images.map((imgSrc, idx) => `
+                    <button onclick="selectDetailImage('${imgSrc}', this)" class="detail-thumb w-20 h-20 rounded-md overflow-hidden border-2 ${idx === 0 ? 'border-c2 ring-2 ring-c2/30' : 'border-c8 opacity-75 hover:opacity-100'} flex-shrink-0 transition-all">
+                        <img src="${imgSrc}" alt="${product.name} vista ${idx + 1}" class="w-full h-full object-cover">
+                    </button>
+                `).join('');
+            } else {
+                thumbsContainer.innerHTML = '';
+            }
+
+            navigate('producto');
+        }
+
+        function selectDetailImage(src, btn) {
+            const mainImg = document.getElementById('detail-main-img');
+            mainImg.src = src;
+            document.querySelectorAll('.detail-thumb').forEach(el => {
+                el.classList.remove('border-c2', 'ring-2', 'ring-c2/30');
+                el.classList.add('border-c8', 'opacity-75');
+            });
+            if (btn) {
+                btn.classList.remove('border-c8', 'opacity-75');
+                btn.classList.add('border-c2', 'ring-2', 'ring-c2/30');
+            }
+        }
+
+        function inquireProduct() {
+            navigate('contacto');
+            setTimeout(() => {
+                const msgBox = document.getElementById('contact-message');
+                if (msgBox && currentProduct) {
+                    msgBox.value = `Hola, me interesa recibir más información sobre la pieza: ${currentProduct.name} (${formatPrice(currentProduct.price)}).`;
+                    msgBox.focus();
+                }
+            }, 100);
+        }
+
+        // Renderizar tabla del panel de administración
+        function renderAdminTable() {
+            const tbody = document.getElementById('admin-products-tbody');
+            const totalEl = document.getElementById('admin-total-count');
+            const activeEl = document.getElementById('admin-active-count');
+            if (totalEl) totalEl.textContent = PRODUCTS.length;
+            if (activeEl) activeEl.textContent = PRODUCTS.length;
+            if (!tbody) return;
+
+            tbody.innerHTML = PRODUCTS.map(p => {
+                const statusBadge = p.status === 'En Stock'
+                    ? '<span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">En Stock</span>'
+                    : '<span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">Bajo Pedido</span>';
+                return `
+                    <tr>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <img src="${p.images[0]}" alt="${p.name}" class="w-12 h-12 object-cover rounded border border-c8">
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="text-sm font-bold text-c9">${p.name}</div>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="text-sm text-c4">${p.category}</div>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="text-sm text-c9 font-medium">${formatPrice(p.price)}</div>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            ${statusBadge}
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                            <button onclick="openProduct('${p.id}')" class="text-c1 hover:text-c2 mr-3" title="Ver en tienda"><i class="fa-solid fa-eye"></i></button>
+                            <button class="text-red-600 hover:text-red-900" title="Eliminar"><i class="fa-solid fa-trash"></i></button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Función principal para mostrar u ocultar las vistas
+        function showView(viewId) {
+            // Ocultar todas las vistas
+            document.querySelectorAll('.view-section').forEach(el => {
+                el.classList.remove('active');
+                if(el.id === 'view-admin') el.classList.add('hidden');
+            });
+            
+            // Mostrar la vista seleccionada
+            const target = document.getElementById('view-' + viewId);
+            if(target) {
+                target.classList.add('active');
+                if(viewId === 'admin') target.classList.remove('hidden');
+            }
+            
+            // Lógica especial para esconder header/footer en Admin y Login
+            const header = document.getElementById('main-header');
+            const footer = document.getElementById('main-footer');
+            const mainContent = document.getElementById('main-content');
+            
+            if(viewId === 'admin') {
+                header.style.display = 'none';
+                footer.style.display = 'none';
+                mainContent.style.display = 'none'; // Admin toma la pantalla completa
+            } else if (viewId === 'login') {
+                header.style.display = 'none';
+                footer.style.display = 'none';
+                mainContent.style.display = 'block';
+            } else {
+                header.style.display = 'block';
+                footer.style.display = 'block';
+                mainContent.style.display = 'block';
+            }
+            
+            // Scroll arriba al cambiar de vista
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Función para cambiar de vista (ahora actualiza la URL en lugar de cambiar la vista directamente)
+        function navigate(viewId) {
+            window.location.hash = viewId;
+        }
+
+        // Leer la URL para saber qué mostrar (Simulación de acceso directo /login)
+        function handleRouting() {
+            let hash = window.location.hash.substring(1);
+            const validViews = ['inicio', 'catalogo', 'producto', 'nosotros', 'contacto', 'login', 'admin'];
+            
+            if (!hash || !validViews.includes(hash)) {
+                hash = 'inicio';
+                history.replaceState(null, null, window.location.pathname);
+            }
+            
+            showView(hash);
+        }
+
+        // Función para el menú móvil
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+            } else {
+                menu.classList.add('hidden');
+            }
+        }
+
+        document.getElementById('mobile-menu-btn').addEventListener('click', toggleMobileMenu);
+
+        // Escuchar cuando la URL cambie
+        window.addEventListener('hashchange', handleRouting);
+
+        // Inicializar aplicación
+        window.addEventListener('DOMContentLoaded', () => {
+            renderFeatured();
+            renderCatalog(PRODUCTS);
+            renderAdminTable();
+            // Cargar datos iniciales del primer producto por si entran directo a #producto
+            const p = PRODUCTS[0];
+            document.getElementById('detail-description').textContent = p.description;
+            document.getElementById('detail-story').textContent = p.story;
+            document.getElementById('detail-features').innerHTML = p.features.map(f => `<li>${f}</li>`).join('');
+            handleRouting();
+        });
+    </script>
+</body>
+</html>
